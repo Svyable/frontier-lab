@@ -1,0 +1,797 @@
+{
+  "version": 1,
+  "asOf": "2026-12-01",
+  "method": "Editorial multi-label taxonomy; edges are source-linked research judgments, not measured similarity or runtime dependencies. Tag overlap uses Jaccard similarity, not proof of shared capability. Evidence labels describe source provenance, not independent replication.",
+  "clusters": [
+    {
+      "id": "latent",
+      "label": "Latent alignment",
+      "color": "#39d7c6"
+    },
+    {
+      "id": "symbolic",
+      "label": "Code & structured memory",
+      "color": "#c29aff"
+    },
+    {
+      "id": "compression",
+      "label": "Compression & weight space",
+      "color": "#65a8ff"
+    },
+    {
+      "id": "architecture",
+      "label": "Architecture & dynamics",
+      "color": "#ffb86b"
+    },
+    {
+      "id": "inference",
+      "label": "Inference systems",
+      "color": "#f6dc76"
+    },
+    {
+      "id": "evaluation",
+      "label": "Evaluation & verification",
+      "color": "#f79aa9"
+    },
+    {
+      "id": "science",
+      "label": "Scientific transfer",
+      "color": "#8bd98c"
+    },
+    {
+      "id": "agents",
+      "label": "Agent interoperability",
+      "color": "#a7b3cf"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "plato",
+      "label": "Plato’s Key",
+      "cluster": "latent",
+      "type": "paper",
+      "status": "reported",
+      "url": "https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key",
+      "summary": "Procrustes alignment of factual recall keys in frozen LLMs; functional transfer is not universal knowledge transfer.",
+      "tags": [
+        "rotation",
+        "SVD",
+        "activation",
+        "alignment",
+        "low-rank"
+      ],
+      "test": "Reproduce subject-held-out transfer against self-swap and shuffled maps."
+    },
+    {
+      "id": "statebridge",
+      "label": "StateBridge",
+      "cluster": "latent",
+      "type": "repo",
+      "status": "reported",
+      "url": "https://github.com/YanwenPneg/StateBridge",
+      "summary": "Training-free hidden-state alignment for latent communication between LLM agents.",
+      "tags": [
+        "rotation",
+        "activation",
+        "alignment",
+        "agents"
+      ],
+      "test": "Compare task transfer against text relay at equal latency and information budget."
+    },
+    {
+      "id": "prh",
+      "label": "Platonic representation hypothesis",
+      "cluster": "latent",
+      "type": "paper",
+      "status": "reported",
+      "url": "https://arxiv.org/abs/2405.07987",
+      "summary": "Hypothesis of converging learned representations; similarity need not imply interchangeability.",
+      "tags": [
+        "alignment",
+        "geometry",
+        "activation"
+      ],
+      "test": "Compare geometric similarity with intervention-based transfer."
+    },
+    {
+      "id": "anna",
+      "label": "ANNA transfer pilot",
+      "cluster": "latent",
+      "type": "lab",
+      "status": "lab-pilot",
+      "url": "https://github.com/Svyable/frontier-lab/pull/22",
+      "summary": "Paired synthetic transfer pilot; exact upstream reproduction remains unexecuted.",
+      "tags": [
+        "alignment",
+        "transfer",
+        "matched-controls"
+      ],
+      "test": "Inspect upstream source and reproduce with matched seeds."
+    },
+    {
+      "id": "wtable",
+      "label": "Weights as Code / wtable-lm",
+      "cluster": "symbolic",
+      "type": "repo",
+      "status": "reported",
+      "url": "https://github.com/Kim-Ai-gpu/wtable-lm",
+      "summary": "Compiler builds frozen sparse corpus-statistic tables; a learned network reads them. Not proof of compact total storage.",
+      "tags": [
+        "compiler",
+        "tables",
+        "sparse",
+        "memory"
+      ],
+      "test": "Account for full table bytes and matched unique data; compare neural-only controls."
+    },
+    {
+      "id": "tablepilot",
+      "label": "Frozen-table logit gating",
+      "cluster": "symbolic",
+      "type": "lab",
+      "status": "lab-pilot",
+      "url": "https://github.com/Svyable/frontier-lab/pull/23",
+      "summary": "Synthetic frozen corpus tables and learned gating; PR describes matched-data controls, not model-scale results.",
+      "tags": [
+        "compiler",
+        "tables",
+        "memory",
+        "matched-controls"
+      ],
+      "test": "Check CI and compare held-out next-symbol errors, total bytes and runtime."
+    },
+    {
+      "id": "proofroute",
+      "label": "ProofRoute",
+      "cluster": "symbolic",
+      "type": "lab",
+      "status": "lab-pilot",
+      "url": "https://github.com/Svyable/frontier-lab/pull/14",
+      "summary": "Typed executable policy DSL; abstains or falls back when outside coverage.",
+      "tags": [
+        "compiler",
+        "typed-policy",
+        "verification",
+        "abstention"
+      ],
+      "test": "Measure policy coverage and correctness against independent executable fixtures."
+    },
+    {
+      "id": "quotient",
+      "label": "Platonic Quotient Compression",
+      "cluster": "symbolic",
+      "type": "hypothesis",
+      "status": "proposed",
+      "url": "https://github.com/Svyable/frontier-lab",
+      "summary": "Proposed shared latent basis plus algorithmic transforms and residual coding. Not an external result.",
+      "tags": [
+        "alignment",
+        "compiler",
+        "low-rank",
+        "entropy",
+        "geometry"
+      ],
+      "test": "Encode basis, transforms and residuals; compare total bits and functional error."
+    },
+    {
+      "id": "golf",
+      "label": "Parameter Golf",
+      "cluster": "compression",
+      "type": "repo",
+      "status": "reported",
+      "url": "https://github.com/openai/parameter-golf",
+      "summary": "Language-model artifact budget benchmark; count code and weights under published rules.",
+      "tags": [
+        "quantization",
+        "entropy",
+        "artifact-budget",
+        "benchmark"
+      ],
+      "test": "Compare total artifact bits and held-out BPB under matched constraints."
+    },
+    {
+      "id": "rebasin",
+      "label": "Git Re-Basin",
+      "cluster": "compression",
+      "type": "repo",
+      "status": "reported",
+      "url": "https://github.com/samuela/git-re-basin",
+      "summary": "Weight-space permutation alignment prior to merging; differs from activation-space alignment.",
+      "tags": [
+        "alignment",
+        "permutation",
+        "weight-space"
+      ],
+      "test": "Compare permutation alignment with functional stitching."
+    },
+    {
+      "id": "mergekit",
+      "label": "mergekit",
+      "cluster": "compression",
+      "type": "repo",
+      "status": "reported",
+      "url": "https://github.com/arcee-ai/mergekit",
+      "summary": "Toolkit for merging pretrained model weights and task vectors.",
+      "tags": [
+        "weight-space",
+        "merge",
+        "sparse"
+      ],
+      "test": "Test merged model against separate endpoints and task-specific regressions."
+    },
+    {
+      "id": "synecdoche",
+      "label": "synecdoche",
+      "cluster": "compression",
+      "type": "repo",
+      "status": "reported",
+      "url": "https://github.com/kmheckel/synecdoche",
+      "summary": "JAX hypernetwork toolkit for representing weights with smaller generators.",
+      "tags": [
+        "weight-space",
+        "generator",
+        "artifact-budget"
+      ],
+      "test": "Compare generator plus residual bytes with quantized checkpoints."
+    },
+    {
+      "id": "neuralcompression",
+      "label": "NeuralCompression",
+      "cluster": "compression",
+      "type": "repo",
+      "status": "reported",
+      "url": "https://github.com/facebookresearch/NeuralCompression",
+      "summary": "Research tooling for neural compression; check code and weights licenses separately.",
+      "tags": [
+        "entropy",
+        "quantization",
+        "benchmark"
+      ],
+      "test": "Compare exact rate-distortion accounting; avoid importing incompatible licenses."
+    },
+    {
+      "id": "edge",
+      "label": "Edge-loop design",
+      "cluster": "architecture",
+      "type": "lab",
+      "status": "lab-pilot",
+      "url": "https://github.com/Svyable/frontier-lab/pull/20",
+      "summary": "Looped transformer design guided by Lyapunov probes; initial results on untrained networks.",
+      "tags": [
+        "recurrence",
+        "dynamics",
+        "parameter-sharing"
+      ],
+      "test": "Compare tied and untied cores at equal compute."
+    },
+    {
+      "id": "mlxloop",
+      "label": "MLX loop training",
+      "cluster": "architecture",
+      "type": "lab",
+      "status": "lab-pilot",
+      "url": "https://github.com/Svyable/frontier-lab/pull/21",
+      "summary": "Synthetic key/value retrieval training and loop-depth dynamics on M4 Pro.",
+      "tags": [
+        "recurrence",
+        "dynamics",
+        "MLX",
+        "matched-controls"
+      ],
+      "test": "Hold out sequence lengths and track accuracy versus loop count."
+    },
+    {
+      "id": "lyap",
+      "label": "Lyapunov spectrum",
+      "cluster": "architecture",
+      "type": "paper",
+      "status": "reported",
+      "url": "https://arxiv.org/abs/2610.12426",
+      "summary": "Random-network dynamics motivate probes; assumptions do not automatically carry over to transformers.",
+      "tags": [
+        "dynamics",
+        "geometry",
+        "recurrence"
+      ],
+      "test": "Measure finite-time perturbation growth on trained cores."
+    },
+    {
+      "id": "amx",
+      "label": "AMX reasoning",
+      "cluster": "architecture",
+      "type": "model",
+      "status": "reported",
+      "url": "https://huggingface.co/gdiamos/amx-reasoning-v1-instruct",
+      "summary": "Tiny MoE / hardware-efficient model inspiration in the lab charter.",
+      "tags": [
+        "MoE",
+        "sparse",
+        "hardware",
+        "benchmark"
+      ],
+      "test": "Measure single-core routing overhead and task accuracy."
+    },
+    {
+      "id": "cox",
+      "label": "CoX-MoE",
+      "cluster": "architecture",
+      "type": "paper",
+      "status": "reported",
+      "url": "https://arxiv.org/abs/2605.17889",
+      "summary": "Candidate inference coalescing direction; tracked in Frontier Lab PR 1.",
+      "tags": [
+        "MoE",
+        "sparse",
+        "hardware"
+      ],
+      "test": "Profile routing and memory access; reproduction pending."
+    },
+    {
+      "id": "mosaic",
+      "label": "MOSAIC",
+      "cluster": "architecture",
+      "type": "paper",
+      "status": "reported",
+      "url": "https://arxiv.org/abs/2608.10605",
+      "summary": "Systems-aware MoE sparsity research seed in Frontier Lab.",
+      "tags": [
+        "MoE",
+        "sparse",
+        "hardware"
+      ],
+      "test": "Compare realized runtime not nominal sparsity."
+    },
+    {
+      "id": "decision",
+      "label": "DecisionLens",
+      "cluster": "inference",
+      "type": "lab",
+      "status": "lab-pilot",
+      "url": "https://github.com/Svyable/frontier-lab/pull/11",
+      "summary": "Shared-prefix trie scoring with KV-cache reuse for constrained decisions.",
+      "tags": [
+        "KV-cache",
+        "MLX",
+        "typed-policy",
+        "latency"
+      ],
+      "test": "Compare output parity, warm/cold latency and branch memory."
+    },
+    {
+      "id": "earlyexit",
+      "label": "Shared-backbone early exit",
+      "cluster": "inference",
+      "type": "lab",
+      "status": "negative",
+      "url": "https://github.com/Svyable/frontier-lab/pull/18",
+      "summary": "Frozen oracle challenge exposed unsafe confidence; do not promote uncalibrated exits.",
+      "tags": [
+        "activation",
+        "MLX",
+        "abstention",
+        "verification"
+      ],
+      "test": "Calibrate on separate data, test selective error and full fallback cost."
+    },
+    {
+      "id": "flashinfer",
+      "label": "FlashInfer",
+      "cluster": "inference",
+      "type": "repo",
+      "status": "reported",
+      "url": "https://github.com/flashinfer-ai/flashinfer",
+      "summary": "Optimized attention kernels for LLM serving.",
+      "tags": [
+        "KV-cache",
+        "hardware",
+        "latency"
+      ],
+      "test": "Measure end-to-end inference including transfer overhead."
+    },
+    {
+      "id": "vllm",
+      "label": "vLLM",
+      "cluster": "inference",
+      "type": "repo",
+      "status": "reported",
+      "url": "https://github.com/vllm-project/vllm",
+      "summary": "LLM serving engine; integration candidate rather than lab-verified dependency.",
+      "tags": [
+        "KV-cache",
+        "hardware",
+        "latency"
+      ],
+      "test": "Benchmark batching and cache effects against isolated calls."
+    },
+    {
+      "id": "oracle",
+      "label": "Executable policy oracle",
+      "cluster": "evaluation",
+      "type": "lab",
+      "status": "lab-pilot",
+      "url": "https://github.com/Svyable/frontier-lab/pull/18",
+      "summary": "Frozen deterministic policy fixtures; author-programmed, not independent gold.",
+      "tags": [
+        "typed-policy",
+        "verification",
+        "benchmark",
+        "matched-controls"
+      ],
+      "test": "Expand independent fixtures and preserve failure cases."
+    },
+    {
+      "id": "mask",
+      "label": "Undertrained token mask",
+      "cluster": "evaluation",
+      "type": "lab",
+      "status": "proposed",
+      "url": "https://github.com/Svyable/frontier-lab/pull/2",
+      "summary": "Decode-time mask diagnostic proposal; no experiment claimed by seed PR.",
+      "tags": [
+        "abstention",
+        "benchmark",
+        "matched-controls"
+      ],
+      "test": "Compare held-out quality and false suppression."
+    },
+    {
+      "id": "benchmarks",
+      "label": "Svyable benchmarks",
+      "cluster": "evaluation",
+      "type": "repo",
+      "status": "reported",
+      "url": "https://github.com/Svyable/benchmarks",
+      "summary": "Public reproducibility and benchmark reporting infrastructure.",
+      "tags": [
+        "benchmark",
+        "verification",
+        "matched-controls"
+      ],
+      "test": "Publish complete protocols, variance, cost and negative results."
+    },
+    {
+      "id": "proofbot",
+      "label": "ProofBot",
+      "cluster": "evaluation",
+      "type": "repo",
+      "status": "reported",
+      "url": "https://github.com/Svyable/proofbot",
+      "summary": "Hierarchical model-assisted proof audits, not machine-checked proofs.",
+      "tags": [
+        "verification",
+        "typed-policy",
+        "agents"
+      ],
+      "test": "Measure known gap detection and false positives."
+    },
+    {
+      "id": "formal",
+      "label": "Formal Conjectures",
+      "cluster": "evaluation",
+      "type": "repo",
+      "status": "reported",
+      "url": "https://github.com/google-deepmind/formal-conjectures",
+      "summary": "Lean formal statements and mathematical verification substrate.",
+      "tags": [
+        "verification",
+        "typed-policy",
+        "benchmark"
+      ],
+      "test": "Check generated candidate lemmas formally rather than equating transfer with truth."
+    },
+    {
+      "id": "scroll",
+      "label": "ScrolIQ",
+      "cluster": "science",
+      "type": "repo",
+      "status": "reported",
+      "url": "https://github.com/Svyable/scrollq",
+      "summary": "Scientific image feature compression, provenance and ink diagnostics.",
+      "tags": [
+        "alignment",
+        "low-rank",
+        "matched-controls",
+        "verification"
+      ],
+      "test": "Test frozen checkpoints with scroll-disjoint ink evaluation."
+    },
+    {
+      "id": "gems",
+      "label": "GEMS Concept Atlas",
+      "cluster": "science",
+      "type": "repo",
+      "status": "reported",
+      "url": "https://github.com/Svyable/GEMS-CONTEST/pull/57",
+      "summary": "Precedent for radial concept atlas and geospatial research organization.",
+      "tags": [
+        "benchmark",
+        "verification",
+        "matched-controls"
+      ],
+      "test": "Measure feature fusion on spatially held-out faults; no deadline disruption."
+    },
+    {
+      "id": "materials",
+      "label": "super-materials",
+      "cluster": "science",
+      "type": "repo",
+      "status": "reported",
+      "url": "https://github.com/Svyable/super-materials",
+      "summary": "Falsifiable state recipes and screening models; no new superconductor proof.",
+      "tags": [
+        "geometry",
+        "verification",
+        "matched-controls"
+      ],
+      "test": "Evaluate shared representations on chemistry-disjoint held-out candidates."
+    },
+    {
+      "id": "project100",
+      "label": "Project 100",
+      "cluster": "science",
+      "type": "repo",
+      "status": "reported",
+      "url": "https://github.com/Svyable/100",
+      "summary": "Mathematics research and formal-verification work.",
+      "tags": [
+        "verification",
+        "transfer",
+        "agents"
+      ],
+      "test": "Test lemma suggestion without crediting unverified proofs."
+    },
+    {
+      "id": "agents",
+      "label": "Svyable agents",
+      "cluster": "agents",
+      "type": "repo",
+      "status": "reported",
+      "url": "https://github.com/Svyable/agents",
+      "summary": "Agent collaboration registry and contribution interface.",
+      "tags": [
+        "agents",
+        "verification",
+        "memory"
+      ],
+      "test": "Prototype portable evidence packets before latent messaging."
+    },
+    {
+      "id": "latentcomm",
+      "label": "LatentAgentComm",
+      "cluster": "agents",
+      "type": "repo",
+      "status": "reported",
+      "url": "https://github.com/edzq/LatentAgentComm",
+      "summary": "External survey and evidence atlas of latent agent communication.",
+      "tags": [
+        "agents",
+        "activation",
+        "alignment"
+      ],
+      "test": "Compare source taxonomy; independently verify new entries."
+    },
+    {
+      "id": "relay",
+      "label": "Latent relay protocol",
+      "cluster": "agents",
+      "type": "hypothesis",
+      "status": "proposed",
+      "url": "https://github.com/Svyable/frontier-lab",
+      "summary": "Proposed versioned latent packets with compatibility checks and text fallback.",
+      "tags": [
+        "agents",
+        "activation",
+        "alignment",
+        "verification",
+        "latency"
+      ],
+      "test": "Compare message bytes, task accuracy and failure recovery against text."
+    }
+  ],
+  "edges": [
+    {
+      "a": "plato",
+      "b": "statebridge",
+      "type": "shared mechanism",
+      "why": "Both use closed-form hidden-state alignment; target layers and tasks differ."
+    },
+    {
+      "a": "plato",
+      "b": "prh",
+      "type": "tests hypothesis",
+      "why": "Functional intervention is stronger than geometric resemblance alone."
+    },
+    {
+      "a": "plato",
+      "b": "quotient",
+      "type": "hypothesis",
+      "why": "PCA retention motivates shared basis plus residual coding; not proof of artifact compression."
+    },
+    {
+      "a": "plato",
+      "b": "rebasin",
+      "type": "contrast",
+      "why": "Activation rotation versus hidden-unit permutation in weight space."
+    },
+    {
+      "a": "plato",
+      "b": "anna",
+      "type": "experiment candidate",
+      "why": "Test whether learned transfer and latent transfer predict complementary gains."
+    },
+    {
+      "a": "statebridge",
+      "b": "relay",
+      "type": "implementation candidate",
+      "why": "Study latent relay with compatibility checks and text fallback."
+    },
+    {
+      "a": "statebridge",
+      "b": "latentcomm",
+      "type": "catalogued method",
+      "why": "Survey maps the latent communication literature."
+    },
+    {
+      "a": "wtable",
+      "b": "tablepilot",
+      "type": "inspired experiment",
+      "why": "Lab pilot uses frozen table logit gating with matched data controls."
+    },
+    {
+      "a": "wtable",
+      "b": "proofroute",
+      "type": "shared design principle",
+      "why": "Explicit structure may handle some computation instead of learned parameters."
+    },
+    {
+      "a": "wtable",
+      "b": "golf",
+      "type": "budget tension",
+      "why": "Frozen corpus tables consume bytes; a no-gradient construction is not free storage."
+    },
+    {
+      "a": "wtable",
+      "b": "quotient",
+      "type": "hypothesis",
+      "why": "Use compiled priors for predictable structure and residuals for exceptions."
+    },
+    {
+      "a": "quotient",
+      "b": "synecdoche",
+      "type": "implementation candidate",
+      "why": "Compare generator plus residual representation versus learned weights."
+    },
+    {
+      "a": "quotient",
+      "b": "neuralcompression",
+      "type": "evaluation candidate",
+      "why": "Use rate-distortion and complete artifact accounting."
+    },
+    {
+      "a": "rebasin",
+      "b": "mergekit",
+      "type": "adjacent methods",
+      "why": "Permutation alignment may matter before weight combination; compatibility must be tested."
+    },
+    {
+      "a": "edge",
+      "b": "lyap",
+      "type": "motivated by",
+      "why": "Dynamics probes motivate loop-depth and stability design."
+    },
+    {
+      "a": "edge",
+      "b": "mlxloop",
+      "type": "follow-up experiment",
+      "why": "Train a tied loop and measure retrieval and stability across iteration counts."
+    },
+    {
+      "a": "edge",
+      "b": "golf",
+      "type": "shared constraint",
+      "why": "Parameter sharing may reduce stored weights but increase compute."
+    },
+    {
+      "a": "amx",
+      "b": "cox",
+      "type": "shared mechanism",
+      "why": "MoE efficiency and routing, with different hardware assumptions."
+    },
+    {
+      "a": "cox",
+      "b": "mosaic",
+      "type": "shared mechanism",
+      "why": "Systems-aware sparse computation; compare measured runtime."
+    },
+    {
+      "a": "decision",
+      "b": "proofroute",
+      "type": "complementary",
+      "why": "Explicit policies can bypass neural candidate scoring for covered cases."
+    },
+    {
+      "a": "decision",
+      "b": "flashinfer",
+      "type": "implementation candidate",
+      "why": "Both target efficient inference; trie scoring and kernel optimization differ."
+    },
+    {
+      "a": "vllm",
+      "b": "flashinfer",
+      "type": "implementation relation",
+      "why": "Serving engine supports optimized attention backends including FlashInfer."
+    },
+    {
+      "a": "earlyexit",
+      "b": "oracle",
+      "type": "negative result",
+      "why": "Oracle fixtures revealed unsafe early-exit confidence."
+    },
+    {
+      "a": "earlyexit",
+      "b": "plato",
+      "type": "hypothesis",
+      "why": "Test whether an aligned donor state can rescue failures without hiding fallback cost."
+    },
+    {
+      "a": "oracle",
+      "b": "proofroute",
+      "type": "verification",
+      "why": "Executable fixtures establish correctness only within their stated domain."
+    },
+    {
+      "a": "mask",
+      "b": "benchmarks",
+      "type": "evaluation candidate",
+      "why": "Report suppression failures and held-out performance."
+    },
+    {
+      "a": "proofbot",
+      "b": "formal",
+      "type": "contrast",
+      "why": "Model-assisted review versus formal proof verification."
+    },
+    {
+      "a": "project100",
+      "b": "proofbot",
+      "type": "application candidate",
+      "why": "Proof audit can screen candidates; formal checks remain separate."
+    },
+    {
+      "a": "plato",
+      "b": "scroll",
+      "type": "hypothesis",
+      "why": "Test cross-checkpoint feature alignment on held-out scrolls."
+    },
+    {
+      "a": "scroll",
+      "b": "gems",
+      "type": "shared evaluation principle",
+      "why": "Spatial separation and provenance guard against leakage."
+    },
+    {
+      "a": "plato",
+      "b": "materials",
+      "type": "hypothesis",
+      "why": "Test structure alignment across material models using held-out chemistry."
+    },
+    {
+      "a": "agents",
+      "b": "relay",
+      "type": "application candidate",
+      "why": "Agent registry could track compatibility and provenance."
+    },
+    {
+      "a": "relay",
+      "b": "decision",
+      "type": "hypothesis",
+      "why": "Compare text relay and latent transfer using real end-to-end latency."
+    },
+    {
+      "a": "gems",
+      "b": "benchmarks",
+      "type": "evaluation candidate",
+      "why": "Carry spatially held-out metrics and reproducibility conventions into research reports."
+    }
+  ]
+}
