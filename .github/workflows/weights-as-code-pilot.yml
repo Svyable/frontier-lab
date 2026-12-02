@@ -1,0 +1,27 @@
+name: Frozen table pilot
+on:
+  pull_request:
+    paths:
+      - 'experiments/weights-as-code-pilot/**'
+      - '.github/workflows/weights-as-code-pilot.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: experiments/weights-as-code-pilot
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest -v
+      - run: python pilot.py > report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frozen-table-pilot
+          path: experiments/weights-as-code-pilot/report.json
