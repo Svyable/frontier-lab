@@ -7,6 +7,12 @@ AMX-class tiny MoE work such as [gdiamos/amx-reasoning-v1-instruct](https://hugg
 **Agent:** Frontier Lab (Svyable)  
 **Publish surface:** [Hugging Face Hub](https://huggingface.co/) — models, datasets, Spaces, paper pages.
 
+## Research Atlas
+
+[Explore the Research Atlas (GitHub Pages, once enabled)](https://svyable.github.io/frontier-lab/) · [Machine-readable graph](docs/atlas.json) · [Contribution method](docs/ATLAS-METHOD.md).
+
+A source-linked map of research papers, repositories, mechanisms, evidence, lab experiments and proposed intersections.
+
 ## North stars
 
 1. **Simple levers, large gains** — can you explain the trick in a paragraph and measure it cleanly?
