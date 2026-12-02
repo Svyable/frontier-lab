@@ -1,0 +1,1858 @@
+{
+  "protocol": {
+    "rows": 512,
+    "dimensions": 8,
+    "views": 4,
+    "anchors": 96,
+    "noise": [
+      0,
+      1,
+      3,
+      10,
+      24,
+      -1
+    ],
+    "independentRegime": -1,
+    "seeds": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "methods": 7,
+    "description": "Dense synthetic orthogonal transforms, uniform integer noise, held-out map retrieval; exact full archive roundtrip. No real model or latency claims."
+  },
+  "rows": [
+    {
+      "seed": 1,
+      "noise": 0,
+      "method": "raw",
+      "bytes": 16392,
+      "exact": true
+    },
+    {
+      "seed": 1,
+      "noise": 0,
+      "method": "bitpack",
+      "bytes": 13744,
+      "exact": true
+    },
+    {
+      "seed": 1,
+      "noise": 0,
+      "method": "huffman",
+      "bytes": 12580,
+      "exact": true
+    },
+    {
+      "seed": 1,
+      "noise": 0,
+      "method": "orthogonal",
+      "bytes": 6928,
+      "exact": true,
+      "mapRMSE": 0.206078,
+      "mapRetrievalCorrect": 1248,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 1,
+      "noise": 0,
+      "method": "identity",
+      "bytes": 15376,
+      "exact": true,
+      "mapRMSE": 20.349623,
+      "mapRetrievalCorrect": 4,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 1,
+      "noise": 0,
+      "method": "shuffled",
+      "bytes": 15384,
+      "exact": true,
+      "mapRMSE": 20.929419,
+      "mapRetrievalCorrect": 2,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 1,
+      "noise": 0,
+      "method": "oracle",
+      "bytes": 4616,
+      "exact": true,
+      "mapRMSE": 0,
+      "mapRetrievalCorrect": 1248,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 1,
+      "noise": 1,
+      "method": "raw",
+      "bytes": 16392,
+      "exact": true
+    },
+    {
+      "seed": 1,
+      "noise": 1,
+      "method": "bitpack",
+      "bytes": 13752,
+      "exact": true
+    },
+    {
+      "seed": 1,
+      "noise": 1,
+      "method": "huffman",
+      "bytes": 12588,
+      "exact": true
+    },
+    {
+      "seed": 1,
+      "noise": 1,
+      "method": "orthogonal",
+      "bytes": 8504,
+      "exact": true,
+      "mapRMSE": 0.898828,
+      "mapRetrievalCorrect": 1248,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 1,
+      "noise": 1,
+      "method": "identity",
+      "bytes": 15368,
+      "exact": true,
+      "mapRMSE": 20.358218,
+      "mapRetrievalCorrect": 4,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 1,
+      "noise": 1,
+      "method": "shuffled",
+      "bytes": 15392,
+      "exact": true,
+      "mapRMSE": 20.996876,
+      "mapRetrievalCorrect": 3,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 1,
+      "noise": 1,
+      "method": "oracle",
+      "bytes": 7688,
+      "exact": true,
+      "mapRMSE": 0.818763,
+      "mapRetrievalCorrect": 1248,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 1,
+      "noise": 3,
+      "method": "raw",
+      "bytes": 16392,
+      "exact": true
+    },
+    {
+      "seed": 1,
+      "noise": 3,
+      "method": "bitpack",
+      "bytes": 13824,
+      "exact": true
+    },
+    {
+      "seed": 1,
+      "noise": 3,
+      "method": "huffman",
+      "bytes": 12605,
+      "exact": true
+    },
+    {
+      "seed": 1,
+      "noise": 3,
+      "method": "orthogonal",
+      "bytes": 10104,
+      "exact": true,
+      "mapRMSE": 2.079837,
+      "mapRetrievalCorrect": 1248,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 1,
+      "noise": 3,
+      "method": "identity",
+      "bytes": 15368,
+      "exact": true,
+      "mapRMSE": 20.424239,
+      "mapRetrievalCorrect": 5,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 1,
+      "noise": 3,
+      "method": "shuffled",
+      "bytes": 15400,
+      "exact": true,
+      "mapRMSE": 21.141787,
+      "mapRetrievalCorrect": 6,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 1,
+      "noise": 3,
+      "method": "oracle",
+      "bytes": 9224,
+      "exact": true,
+      "mapRMSE": 2.005726,
+      "mapRetrievalCorrect": 1248,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 1,
+      "noise": 10,
+      "method": "raw",
+      "bytes": 16392,
+      "exact": true
+    },
+    {
+      "seed": 1,
+      "noise": 10,
+      "method": "bitpack",
+      "bytes": 14240,
+      "exact": true
+    },
+    {
+      "seed": 1,
+      "noise": 10,
+      "method": "huffman",
+      "bytes": 12777,
+      "exact": true
+    },
+    {
+      "seed": 1,
+      "noise": 10,
+      "method": "orthogonal",
+      "bytes": 12296,
+      "exact": true,
+      "mapRMSE": 6.199055,
+      "mapRetrievalCorrect": 1041,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 1,
+      "noise": 10,
+      "method": "identity",
+      "bytes": 15368,
+      "exact": true,
+      "mapRMSE": 21.178124,
+      "mapRetrievalCorrect": 2,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 1,
+      "noise": 10,
+      "method": "shuffled",
+      "bytes": 15416,
+      "exact": true,
+      "mapRMSE": 21.919876,
+      "mapRetrievalCorrect": 7,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 1,
+      "noise": 10,
+      "method": "oracle",
+      "bytes": 12296,
+      "exact": true,
+      "mapRMSE": 6.070557,
+      "mapRetrievalCorrect": 1071,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 1,
+      "noise": 24,
+      "method": "raw",
+      "bytes": 16392,
+      "exact": true
+    },
+    {
+      "seed": 1,
+      "noise": 24,
+      "method": "bitpack",
+      "bytes": 14600,
+      "exact": true
+    },
+    {
+      "seed": 1,
+      "noise": 24,
+      "method": "huffman",
+      "bytes": 13383,
+      "exact": true
+    },
+    {
+      "seed": 1,
+      "noise": 24,
+      "method": "orthogonal",
+      "bytes": 13832,
+      "exact": true,
+      "mapRMSE": 14.452169,
+      "mapRetrievalCorrect": 47,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 1,
+      "noise": 24,
+      "method": "identity",
+      "bytes": 15464,
+      "exact": true,
+      "mapRMSE": 24.693254,
+      "mapRetrievalCorrect": 0,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 1,
+      "noise": 24,
+      "method": "shuffled",
+      "bytes": 15616,
+      "exact": true,
+      "mapRMSE": 25.062472,
+      "mapRetrievalCorrect": 2,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 1,
+      "noise": 24,
+      "method": "oracle",
+      "bytes": 13832,
+      "exact": true,
+      "mapRMSE": 14.183797,
+      "mapRetrievalCorrect": 43,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 1,
+      "noise": -1,
+      "method": "raw",
+      "bytes": 16392,
+      "exact": true
+    },
+    {
+      "seed": 1,
+      "noise": -1,
+      "method": "bitpack",
+      "bytes": 13064,
+      "exact": true
+    },
+    {
+      "seed": 1,
+      "noise": -1,
+      "method": "huffman",
+      "bytes": 12142,
+      "exact": true
+    },
+    {
+      "seed": 1,
+      "noise": -1,
+      "method": "orthogonal",
+      "bytes": 15368,
+      "exact": true,
+      "mapRMSE": 19.909068,
+      "mapRetrievalCorrect": 4,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 1,
+      "noise": -1,
+      "method": "identity",
+      "bytes": 15368,
+      "exact": true,
+      "mapRMSE": 19.874015,
+      "mapRetrievalCorrect": 2,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 1,
+      "noise": -1,
+      "method": "shuffled",
+      "bytes": 15360,
+      "exact": true,
+      "mapRMSE": 19.945147,
+      "mapRetrievalCorrect": 4,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 1,
+      "noise": -1,
+      "method": "oracle",
+      "bytes": 15368,
+      "exact": true,
+      "mapRMSE": 20.015316,
+      "mapRetrievalCorrect": 2,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 2,
+      "noise": 0,
+      "method": "raw",
+      "bytes": 16392,
+      "exact": true
+    },
+    {
+      "seed": 2,
+      "noise": 0,
+      "method": "bitpack",
+      "bytes": 13840,
+      "exact": true
+    },
+    {
+      "seed": 2,
+      "noise": 0,
+      "method": "huffman",
+      "bytes": 12597,
+      "exact": true
+    },
+    {
+      "seed": 2,
+      "noise": 0,
+      "method": "orthogonal",
+      "bytes": 6904,
+      "exact": true,
+      "mapRMSE": 0.216968,
+      "mapRetrievalCorrect": 1248,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 2,
+      "noise": 0,
+      "method": "identity",
+      "bytes": 15352,
+      "exact": true,
+      "mapRMSE": 19.711877,
+      "mapRetrievalCorrect": 6,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 2,
+      "noise": 0,
+      "method": "shuffled",
+      "bytes": 15376,
+      "exact": true,
+      "mapRMSE": 20.189475,
+      "mapRetrievalCorrect": 2,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 2,
+      "noise": 0,
+      "method": "oracle",
+      "bytes": 4616,
+      "exact": true,
+      "mapRMSE": 0,
+      "mapRetrievalCorrect": 1248,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 2,
+      "noise": 1,
+      "method": "raw",
+      "bytes": 16392,
+      "exact": true
+    },
+    {
+      "seed": 2,
+      "noise": 1,
+      "method": "bitpack",
+      "bytes": 13856,
+      "exact": true
+    },
+    {
+      "seed": 2,
+      "noise": 1,
+      "method": "huffman",
+      "bytes": 12604,
+      "exact": true
+    },
+    {
+      "seed": 2,
+      "noise": 1,
+      "method": "orthogonal",
+      "bytes": 8472,
+      "exact": true,
+      "mapRMSE": 0.887164,
+      "mapRetrievalCorrect": 1248,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 2,
+      "noise": 1,
+      "method": "identity",
+      "bytes": 15352,
+      "exact": true,
+      "mapRMSE": 19.725025,
+      "mapRetrievalCorrect": 5,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 2,
+      "noise": 1,
+      "method": "shuffled",
+      "bytes": 15384,
+      "exact": true,
+      "mapRMSE": 20.193654,
+      "mapRetrievalCorrect": 2,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 2,
+      "noise": 1,
+      "method": "oracle",
+      "bytes": 7688,
+      "exact": true,
+      "mapRMSE": 0.81619,
+      "mapRetrievalCorrect": 1248,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 2,
+      "noise": 3,
+      "method": "raw",
+      "bytes": 16392,
+      "exact": true
+    },
+    {
+      "seed": 2,
+      "noise": 3,
+      "method": "bitpack",
+      "bytes": 13920,
+      "exact": true
+    },
+    {
+      "seed": 2,
+      "noise": 3,
+      "method": "huffman",
+      "bytes": 12625,
+      "exact": true
+    },
+    {
+      "seed": 2,
+      "noise": 3,
+      "method": "orthogonal",
+      "bytes": 10056,
+      "exact": true,
+      "mapRMSE": 2.081979,
+      "mapRetrievalCorrect": 1248,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 2,
+      "noise": 3,
+      "method": "identity",
+      "bytes": 15352,
+      "exact": true,
+      "mapRMSE": 19.821337,
+      "mapRetrievalCorrect": 6,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 2,
+      "noise": 3,
+      "method": "shuffled",
+      "bytes": 15368,
+      "exact": true,
+      "mapRMSE": 20.302019,
+      "mapRetrievalCorrect": 4,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 2,
+      "noise": 3,
+      "method": "oracle",
+      "bytes": 9224,
+      "exact": true,
+      "mapRMSE": 2.008296,
+      "mapRetrievalCorrect": 1248,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 2,
+      "noise": 10,
+      "method": "raw",
+      "bytes": 16392,
+      "exact": true
+    },
+    {
+      "seed": 2,
+      "noise": 10,
+      "method": "bitpack",
+      "bytes": 14320,
+      "exact": true
+    },
+    {
+      "seed": 2,
+      "noise": 10,
+      "method": "huffman",
+      "bytes": 12812,
+      "exact": true
+    },
+    {
+      "seed": 2,
+      "noise": 10,
+      "method": "orthogonal",
+      "bytes": 12296,
+      "exact": true,
+      "mapRMSE": 6.201753,
+      "mapRetrievalCorrect": 1062,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 2,
+      "noise": 10,
+      "method": "identity",
+      "bytes": 15368,
+      "exact": true,
+      "mapRMSE": 20.632803,
+      "mapRetrievalCorrect": 3,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 2,
+      "noise": 10,
+      "method": "shuffled",
+      "bytes": 15400,
+      "exact": true,
+      "mapRMSE": 21.095446,
+      "mapRetrievalCorrect": 3,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 2,
+      "noise": 10,
+      "method": "oracle",
+      "bytes": 12296,
+      "exact": true,
+      "mapRMSE": 6.071176,
+      "mapRetrievalCorrect": 1083,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 2,
+      "noise": 24,
+      "method": "raw",
+      "bytes": 16392,
+      "exact": true
+    },
+    {
+      "seed": 2,
+      "noise": 24,
+      "method": "bitpack",
+      "bytes": 14600,
+      "exact": true
+    },
+    {
+      "seed": 2,
+      "noise": 24,
+      "method": "huffman",
+      "bytes": 13401,
+      "exact": true
+    },
+    {
+      "seed": 2,
+      "noise": 24,
+      "method": "orthogonal",
+      "bytes": 13832,
+      "exact": true,
+      "mapRMSE": 14.464057,
+      "mapRetrievalCorrect": 49,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 2,
+      "noise": 24,
+      "method": "identity",
+      "bytes": 15480,
+      "exact": true,
+      "mapRMSE": 24.294903,
+      "mapRetrievalCorrect": 2,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 2,
+      "noise": 24,
+      "method": "shuffled",
+      "bytes": 15688,
+      "exact": true,
+      "mapRMSE": 24.784813,
+      "mapRetrievalCorrect": 1,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 2,
+      "noise": 24,
+      "method": "oracle",
+      "bytes": 13832,
+      "exact": true,
+      "mapRMSE": 14.179584,
+      "mapRetrievalCorrect": 64,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 2,
+      "noise": -1,
+      "method": "raw",
+      "bytes": 16392,
+      "exact": true
+    },
+    {
+      "seed": 2,
+      "noise": -1,
+      "method": "bitpack",
+      "bytes": 13064,
+      "exact": true
+    },
+    {
+      "seed": 2,
+      "noise": -1,
+      "method": "huffman",
+      "bytes": 12139,
+      "exact": true
+    },
+    {
+      "seed": 2,
+      "noise": -1,
+      "method": "orthogonal",
+      "bytes": 15368,
+      "exact": true,
+      "mapRMSE": 20.233188,
+      "mapRetrievalCorrect": 3,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 2,
+      "noise": -1,
+      "method": "identity",
+      "bytes": 15368,
+      "exact": true,
+      "mapRMSE": 20.109964,
+      "mapRetrievalCorrect": 7,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 2,
+      "noise": -1,
+      "method": "shuffled",
+      "bytes": 15368,
+      "exact": true,
+      "mapRMSE": 20.170852,
+      "mapRetrievalCorrect": 5,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 2,
+      "noise": -1,
+      "method": "oracle",
+      "bytes": 15360,
+      "exact": true,
+      "mapRMSE": 20.097279,
+      "mapRetrievalCorrect": 4,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 3,
+      "noise": 0,
+      "method": "raw",
+      "bytes": 16392,
+      "exact": true
+    },
+    {
+      "seed": 3,
+      "noise": 0,
+      "method": "bitpack",
+      "bytes": 13624,
+      "exact": true
+    },
+    {
+      "seed": 3,
+      "noise": 0,
+      "method": "huffman",
+      "bytes": 12524,
+      "exact": true
+    },
+    {
+      "seed": 3,
+      "noise": 0,
+      "method": "orthogonal",
+      "bytes": 6904,
+      "exact": true,
+      "mapRMSE": 0.213947,
+      "mapRetrievalCorrect": 1248,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 3,
+      "noise": 0,
+      "method": "identity",
+      "bytes": 15360,
+      "exact": true,
+      "mapRMSE": 19.943337,
+      "mapRetrievalCorrect": 3,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 3,
+      "noise": 0,
+      "method": "shuffled",
+      "bytes": 15328,
+      "exact": true,
+      "mapRMSE": 18.841398,
+      "mapRetrievalCorrect": 7,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 3,
+      "noise": 0,
+      "method": "oracle",
+      "bytes": 4616,
+      "exact": true,
+      "mapRMSE": 0,
+      "mapRetrievalCorrect": 1248,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 3,
+      "noise": 1,
+      "method": "raw",
+      "bytes": 16392,
+      "exact": true
+    },
+    {
+      "seed": 3,
+      "noise": 1,
+      "method": "bitpack",
+      "bytes": 13608,
+      "exact": true
+    },
+    {
+      "seed": 3,
+      "noise": 1,
+      "method": "huffman",
+      "bytes": 12527,
+      "exact": true
+    },
+    {
+      "seed": 3,
+      "noise": 1,
+      "method": "orthogonal",
+      "bytes": 8320,
+      "exact": true,
+      "mapRMSE": 0.881785,
+      "mapRetrievalCorrect": 1248,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 3,
+      "noise": 1,
+      "method": "identity",
+      "bytes": 15360,
+      "exact": true,
+      "mapRMSE": 19.968705,
+      "mapRetrievalCorrect": 4,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 3,
+      "noise": 1,
+      "method": "shuffled",
+      "bytes": 15328,
+      "exact": true,
+      "mapRMSE": 18.833545,
+      "mapRetrievalCorrect": 4,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 3,
+      "noise": 1,
+      "method": "oracle",
+      "bytes": 7688,
+      "exact": true,
+      "mapRMSE": 0.810278,
+      "mapRetrievalCorrect": 1248,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 3,
+      "noise": 3,
+      "method": "raw",
+      "bytes": 16392,
+      "exact": true
+    },
+    {
+      "seed": 3,
+      "noise": 3,
+      "method": "bitpack",
+      "bytes": 13672,
+      "exact": true
+    },
+    {
+      "seed": 3,
+      "noise": 3,
+      "method": "huffman",
+      "bytes": 12547,
+      "exact": true
+    },
+    {
+      "seed": 3,
+      "noise": 3,
+      "method": "orthogonal",
+      "bytes": 9992,
+      "exact": true,
+      "mapRMSE": 2.065775,
+      "mapRetrievalCorrect": 1248,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 3,
+      "noise": 3,
+      "method": "identity",
+      "bytes": 15360,
+      "exact": true,
+      "mapRMSE": 20.06405,
+      "mapRetrievalCorrect": 3,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 3,
+      "noise": 3,
+      "method": "shuffled",
+      "bytes": 15328,
+      "exact": true,
+      "mapRMSE": 18.991297,
+      "mapRetrievalCorrect": 7,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 3,
+      "noise": 3,
+      "method": "oracle",
+      "bytes": 9224,
+      "exact": true,
+      "mapRMSE": 1.991493,
+      "mapRetrievalCorrect": 1248,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 3,
+      "noise": 10,
+      "method": "raw",
+      "bytes": 16392,
+      "exact": true
+    },
+    {
+      "seed": 3,
+      "noise": 10,
+      "method": "bitpack",
+      "bytes": 14072,
+      "exact": true
+    },
+    {
+      "seed": 3,
+      "noise": 10,
+      "method": "huffman",
+      "bytes": 12733,
+      "exact": true
+    },
+    {
+      "seed": 3,
+      "noise": 10,
+      "method": "orthogonal",
+      "bytes": 12296,
+      "exact": true,
+      "mapRMSE": 6.155284,
+      "mapRetrievalCorrect": 1047,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 3,
+      "noise": 10,
+      "method": "identity",
+      "bytes": 15384,
+      "exact": true,
+      "mapRMSE": 20.898308,
+      "mapRetrievalCorrect": 3,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 3,
+      "noise": 10,
+      "method": "shuffled",
+      "bytes": 15352,
+      "exact": true,
+      "mapRMSE": 19.907856,
+      "mapRetrievalCorrect": 4,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 3,
+      "noise": 10,
+      "method": "oracle",
+      "bytes": 12296,
+      "exact": true,
+      "mapRMSE": 6.033012,
+      "mapRetrievalCorrect": 1078,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 3,
+      "noise": 24,
+      "method": "raw",
+      "bytes": 16392,
+      "exact": true
+    },
+    {
+      "seed": 3,
+      "noise": 24,
+      "method": "bitpack",
+      "bytes": 14600,
+      "exact": true
+    },
+    {
+      "seed": 3,
+      "noise": 24,
+      "method": "huffman",
+      "bytes": 13360,
+      "exact": true
+    },
+    {
+      "seed": 3,
+      "noise": 24,
+      "method": "orthogonal",
+      "bytes": 13832,
+      "exact": true,
+      "mapRMSE": 14.363708,
+      "mapRetrievalCorrect": 51,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 3,
+      "noise": 24,
+      "method": "identity",
+      "bytes": 15512,
+      "exact": true,
+      "mapRMSE": 24.550996,
+      "mapRetrievalCorrect": 6,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 3,
+      "noise": 24,
+      "method": "shuffled",
+      "bytes": 15432,
+      "exact": true,
+      "mapRMSE": 23.094115,
+      "mapRetrievalCorrect": 3,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 3,
+      "noise": 24,
+      "method": "oracle",
+      "bytes": 13832,
+      "exact": true,
+      "mapRMSE": 14.097094,
+      "mapRetrievalCorrect": 49,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 3,
+      "noise": -1,
+      "method": "raw",
+      "bytes": 16392,
+      "exact": true
+    },
+    {
+      "seed": 3,
+      "noise": -1,
+      "method": "bitpack",
+      "bytes": 13064,
+      "exact": true
+    },
+    {
+      "seed": 3,
+      "noise": -1,
+      "method": "huffman",
+      "bytes": 12141,
+      "exact": true
+    },
+    {
+      "seed": 3,
+      "noise": -1,
+      "method": "orthogonal",
+      "bytes": 15360,
+      "exact": true,
+      "mapRMSE": 19.686068,
+      "mapRetrievalCorrect": 4,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 3,
+      "noise": -1,
+      "method": "identity",
+      "bytes": 15360,
+      "exact": true,
+      "mapRMSE": 19.940285,
+      "mapRetrievalCorrect": 1,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 3,
+      "noise": -1,
+      "method": "shuffled",
+      "bytes": 15368,
+      "exact": true,
+      "mapRMSE": 19.735739,
+      "mapRetrievalCorrect": 4,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 3,
+      "noise": -1,
+      "method": "oracle",
+      "bytes": 15368,
+      "exact": true,
+      "mapRMSE": 19.783364,
+      "mapRetrievalCorrect": 1,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 4,
+      "noise": 0,
+      "method": "raw",
+      "bytes": 16392,
+      "exact": true
+    },
+    {
+      "seed": 4,
+      "noise": 0,
+      "method": "bitpack",
+      "bytes": 13672,
+      "exact": true
+    },
+    {
+      "seed": 4,
+      "noise": 0,
+      "method": "huffman",
+      "bytes": 12555,
+      "exact": true
+    },
+    {
+      "seed": 4,
+      "noise": 0,
+      "method": "orthogonal",
+      "bytes": 6640,
+      "exact": true,
+      "mapRMSE": 0.188565,
+      "mapRetrievalCorrect": 1248,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 4,
+      "noise": 0,
+      "method": "identity",
+      "bytes": 15344,
+      "exact": true,
+      "mapRMSE": 18.962199,
+      "mapRetrievalCorrect": 7,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 4,
+      "noise": 0,
+      "method": "shuffled",
+      "bytes": 15376,
+      "exact": true,
+      "mapRMSE": 19.575048,
+      "mapRetrievalCorrect": 6,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 4,
+      "noise": 0,
+      "method": "oracle",
+      "bytes": 4616,
+      "exact": true,
+      "mapRMSE": 0,
+      "mapRetrievalCorrect": 1248,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 4,
+      "noise": 1,
+      "method": "raw",
+      "bytes": 16392,
+      "exact": true
+    },
+    {
+      "seed": 4,
+      "noise": 1,
+      "method": "bitpack",
+      "bytes": 13696,
+      "exact": true
+    },
+    {
+      "seed": 4,
+      "noise": 1,
+      "method": "huffman",
+      "bytes": 12558,
+      "exact": true
+    },
+    {
+      "seed": 4,
+      "noise": 1,
+      "method": "orthogonal",
+      "bytes": 8472,
+      "exact": true,
+      "mapRMSE": 0.88801,
+      "mapRetrievalCorrect": 1248,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 4,
+      "noise": 1,
+      "method": "identity",
+      "bytes": 15360,
+      "exact": true,
+      "mapRMSE": 18.973853,
+      "mapRetrievalCorrect": 7,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 4,
+      "noise": 1,
+      "method": "shuffled",
+      "bytes": 15376,
+      "exact": true,
+      "mapRMSE": 19.558928,
+      "mapRetrievalCorrect": 7,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 4,
+      "noise": 1,
+      "method": "oracle",
+      "bytes": 7688,
+      "exact": true,
+      "mapRMSE": 0.812315,
+      "mapRetrievalCorrect": 1248,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 4,
+      "noise": 3,
+      "method": "raw",
+      "bytes": 16392,
+      "exact": true
+    },
+    {
+      "seed": 4,
+      "noise": 3,
+      "method": "bitpack",
+      "bytes": 13784,
+      "exact": true
+    },
+    {
+      "seed": 4,
+      "noise": 3,
+      "method": "huffman",
+      "bytes": 12578,
+      "exact": true
+    },
+    {
+      "seed": 4,
+      "noise": 3,
+      "method": "orthogonal",
+      "bytes": 10016,
+      "exact": true,
+      "mapRMSE": 2.067375,
+      "mapRetrievalCorrect": 1248,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 4,
+      "noise": 3,
+      "method": "identity",
+      "bytes": 15352,
+      "exact": true,
+      "mapRMSE": 19.05468,
+      "mapRetrievalCorrect": 7,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 4,
+      "noise": 3,
+      "method": "shuffled",
+      "bytes": 15384,
+      "exact": true,
+      "mapRMSE": 19.901075,
+      "mapRetrievalCorrect": 5,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 4,
+      "noise": 3,
+      "method": "oracle",
+      "bytes": 9224,
+      "exact": true,
+      "mapRMSE": 1.989959,
+      "mapRetrievalCorrect": 1248,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 4,
+      "noise": 10,
+      "method": "raw",
+      "bytes": 16392,
+      "exact": true
+    },
+    {
+      "seed": 4,
+      "noise": 10,
+      "method": "bitpack",
+      "bytes": 14264,
+      "exact": true
+    },
+    {
+      "seed": 4,
+      "noise": 10,
+      "method": "huffman",
+      "bytes": 12765,
+      "exact": true
+    },
+    {
+      "seed": 4,
+      "noise": 10,
+      "method": "orthogonal",
+      "bytes": 12296,
+      "exact": true,
+      "mapRMSE": 6.159424,
+      "mapRetrievalCorrect": 1032,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 4,
+      "noise": 10,
+      "method": "identity",
+      "bytes": 15352,
+      "exact": true,
+      "mapRMSE": 19.852915,
+      "mapRetrievalCorrect": 1,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 4,
+      "noise": 10,
+      "method": "shuffled",
+      "bytes": 15424,
+      "exact": true,
+      "mapRMSE": 20.567229,
+      "mapRetrievalCorrect": 4,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 4,
+      "noise": 10,
+      "method": "oracle",
+      "bytes": 12296,
+      "exact": true,
+      "mapRMSE": 6.024115,
+      "mapRetrievalCorrect": 1061,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 4,
+      "noise": 24,
+      "method": "raw",
+      "bytes": 16392,
+      "exact": true
+    },
+    {
+      "seed": 4,
+      "noise": 24,
+      "method": "bitpack",
+      "bytes": 14600,
+      "exact": true
+    },
+    {
+      "seed": 4,
+      "noise": 24,
+      "method": "huffman",
+      "bytes": 13374,
+      "exact": true
+    },
+    {
+      "seed": 4,
+      "noise": 24,
+      "method": "orthogonal",
+      "bytes": 13832,
+      "exact": true,
+      "mapRMSE": 14.378957,
+      "mapRetrievalCorrect": 39,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 4,
+      "noise": 24,
+      "method": "identity",
+      "bytes": 15448,
+      "exact": true,
+      "mapRMSE": 23.536158,
+      "mapRetrievalCorrect": 3,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 4,
+      "noise": 24,
+      "method": "shuffled",
+      "bytes": 15608,
+      "exact": true,
+      "mapRMSE": 24.123121,
+      "mapRetrievalCorrect": 6,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 4,
+      "noise": 24,
+      "method": "oracle",
+      "bytes": 13832,
+      "exact": true,
+      "mapRMSE": 14.074681,
+      "mapRetrievalCorrect": 44,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 4,
+      "noise": -1,
+      "method": "raw",
+      "bytes": 16392,
+      "exact": true
+    },
+    {
+      "seed": 4,
+      "noise": -1,
+      "method": "bitpack",
+      "bytes": 13064,
+      "exact": true
+    },
+    {
+      "seed": 4,
+      "noise": -1,
+      "method": "huffman",
+      "bytes": 12140,
+      "exact": true
+    },
+    {
+      "seed": 4,
+      "noise": -1,
+      "method": "orthogonal",
+      "bytes": 15368,
+      "exact": true,
+      "mapRMSE": 19.917,
+      "mapRetrievalCorrect": 4,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 4,
+      "noise": -1,
+      "method": "identity",
+      "bytes": 15368,
+      "exact": true,
+      "mapRMSE": 19.811767,
+      "mapRetrievalCorrect": 0,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 4,
+      "noise": -1,
+      "method": "shuffled",
+      "bytes": 15368,
+      "exact": true,
+      "mapRMSE": 20.065528,
+      "mapRetrievalCorrect": 2,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 4,
+      "noise": -1,
+      "method": "oracle",
+      "bytes": 15368,
+      "exact": true,
+      "mapRMSE": 19.910245,
+      "mapRetrievalCorrect": 2,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 5,
+      "noise": 0,
+      "method": "raw",
+      "bytes": 16392,
+      "exact": true
+    },
+    {
+      "seed": 5,
+      "noise": 0,
+      "method": "bitpack",
+      "bytes": 13728,
+      "exact": true
+    },
+    {
+      "seed": 5,
+      "noise": 0,
+      "method": "huffman",
+      "bytes": 12569,
+      "exact": true
+    },
+    {
+      "seed": 5,
+      "noise": 0,
+      "method": "orthogonal",
+      "bytes": 7032,
+      "exact": true,
+      "mapRMSE": 0.214414,
+      "mapRetrievalCorrect": 1248,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 5,
+      "noise": 0,
+      "method": "identity",
+      "bytes": 15264,
+      "exact": true,
+      "mapRMSE": 19.72001,
+      "mapRetrievalCorrect": 12,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 5,
+      "noise": 0,
+      "method": "shuffled",
+      "bytes": 15432,
+      "exact": true,
+      "mapRMSE": 21.871998,
+      "mapRetrievalCorrect": 2,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 5,
+      "noise": 0,
+      "method": "oracle",
+      "bytes": 4616,
+      "exact": true,
+      "mapRMSE": 0,
+      "mapRetrievalCorrect": 1248,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 5,
+      "noise": 1,
+      "method": "raw",
+      "bytes": 16392,
+      "exact": true
+    },
+    {
+      "seed": 5,
+      "noise": 1,
+      "method": "bitpack",
+      "bytes": 13784,
+      "exact": true
+    },
+    {
+      "seed": 5,
+      "noise": 1,
+      "method": "huffman",
+      "bytes": 12565,
+      "exact": true
+    },
+    {
+      "seed": 5,
+      "noise": 1,
+      "method": "orthogonal",
+      "bytes": 8448,
+      "exact": true,
+      "mapRMSE": 0.885016,
+      "mapRetrievalCorrect": 1248,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 5,
+      "noise": 1,
+      "method": "identity",
+      "bytes": 15280,
+      "exact": true,
+      "mapRMSE": 19.74968,
+      "mapRetrievalCorrect": 13,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 5,
+      "noise": 1,
+      "method": "shuffled",
+      "bytes": 15432,
+      "exact": true,
+      "mapRMSE": 21.870723,
+      "mapRetrievalCorrect": 2,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 5,
+      "noise": 1,
+      "method": "oracle",
+      "bytes": 7688,
+      "exact": true,
+      "mapRMSE": 0.809474,
+      "mapRetrievalCorrect": 1248,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 5,
+      "noise": 3,
+      "method": "raw",
+      "bytes": 16392,
+      "exact": true
+    },
+    {
+      "seed": 5,
+      "noise": 3,
+      "method": "bitpack",
+      "bytes": 13864,
+      "exact": true
+    },
+    {
+      "seed": 5,
+      "noise": 3,
+      "method": "huffman",
+      "bytes": 12592,
+      "exact": true
+    },
+    {
+      "seed": 5,
+      "noise": 3,
+      "method": "orthogonal",
+      "bytes": 10032,
+      "exact": true,
+      "mapRMSE": 2.059438,
+      "mapRetrievalCorrect": 1248,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 5,
+      "noise": 3,
+      "method": "identity",
+      "bytes": 15312,
+      "exact": true,
+      "mapRMSE": 19.852506,
+      "mapRetrievalCorrect": 16,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 5,
+      "noise": 3,
+      "method": "shuffled",
+      "bytes": 15432,
+      "exact": true,
+      "mapRMSE": 21.822001,
+      "mapRetrievalCorrect": 1,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 5,
+      "noise": 3,
+      "method": "oracle",
+      "bytes": 9224,
+      "exact": true,
+      "mapRMSE": 1.981283,
+      "mapRetrievalCorrect": 1248,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 5,
+      "noise": 10,
+      "method": "raw",
+      "bytes": 16392,
+      "exact": true
+    },
+    {
+      "seed": 5,
+      "noise": 10,
+      "method": "bitpack",
+      "bytes": 14328,
+      "exact": true
+    },
+    {
+      "seed": 5,
+      "noise": 10,
+      "method": "huffman",
+      "bytes": 12782,
+      "exact": true
+    },
+    {
+      "seed": 5,
+      "noise": 10,
+      "method": "orthogonal",
+      "bytes": 12296,
+      "exact": true,
+      "mapRMSE": 6.130304,
+      "mapRetrievalCorrect": 1055,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 5,
+      "noise": 10,
+      "method": "identity",
+      "bytes": 15344,
+      "exact": true,
+      "mapRMSE": 20.707701,
+      "mapRetrievalCorrect": 9,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 5,
+      "noise": 10,
+      "method": "shuffled",
+      "bytes": 15440,
+      "exact": true,
+      "mapRMSE": 21.897166,
+      "mapRetrievalCorrect": 4,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 5,
+      "noise": 10,
+      "method": "oracle",
+      "bytes": 12296,
+      "exact": true,
+      "mapRMSE": 6.000384,
+      "mapRetrievalCorrect": 1079,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 5,
+      "noise": 24,
+      "method": "raw",
+      "bytes": 16392,
+      "exact": true
+    },
+    {
+      "seed": 5,
+      "noise": 24,
+      "method": "bitpack",
+      "bytes": 14600,
+      "exact": true
+    },
+    {
+      "seed": 5,
+      "noise": 24,
+      "method": "huffman",
+      "bytes": 13384,
+      "exact": true
+    },
+    {
+      "seed": 5,
+      "noise": 24,
+      "method": "orthogonal",
+      "bytes": 13832,
+      "exact": true,
+      "mapRMSE": 14.302755,
+      "mapRetrievalCorrect": 53,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 5,
+      "noise": 24,
+      "method": "identity",
+      "bytes": 15528,
+      "exact": true,
+      "mapRMSE": 24.3914,
+      "mapRetrievalCorrect": 6,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 5,
+      "noise": 24,
+      "method": "shuffled",
+      "bytes": 15648,
+      "exact": true,
+      "mapRMSE": 25.381502,
+      "mapRetrievalCorrect": 3,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 5,
+      "noise": 24,
+      "method": "oracle",
+      "bytes": 13832,
+      "exact": true,
+      "mapRMSE": 14.024871,
+      "mapRetrievalCorrect": 54,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 5,
+      "noise": -1,
+      "method": "raw",
+      "bytes": 16392,
+      "exact": true
+    },
+    {
+      "seed": 5,
+      "noise": -1,
+      "method": "bitpack",
+      "bytes": 13064,
+      "exact": true
+    },
+    {
+      "seed": 5,
+      "noise": -1,
+      "method": "huffman",
+      "bytes": 12150,
+      "exact": true
+    },
+    {
+      "seed": 5,
+      "noise": -1,
+      "method": "orthogonal",
+      "bytes": 15360,
+      "exact": true,
+      "mapRMSE": 19.921124,
+      "mapRetrievalCorrect": 7,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 5,
+      "noise": -1,
+      "method": "identity",
+      "bytes": 15368,
+      "exact": true,
+      "mapRMSE": 20.114543,
+      "mapRetrievalCorrect": 5,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 5,
+      "noise": -1,
+      "method": "shuffled",
+      "bytes": 15360,
+      "exact": true,
+      "mapRMSE": 19.875675,
+      "mapRetrievalCorrect": 2,
+      "mapRetrievalTotal": 1248
+    },
+    {
+      "seed": 5,
+      "noise": -1,
+      "method": "oracle",
+      "bytes": 15360,
+      "exact": true,
+      "mapRMSE": 19.879427,
+      "mapRetrievalCorrect": 8,
+      "mapRetrievalTotal": 1248
+    }
+  ]
+}
