@@ -31,3 +31,7 @@ At a chosen threshold, connected components are computed by graph traversal. Thi
 ## Dense alignment diagnostic (stage 2)
 
 The [second codec experiment](https://github.com/Svyable/frontier-lab/tree/main/experiments/atlas-orthogonal) tests dense orthogonal maps against actual serialized raw, block-bitpacked and static Huffman baselines, with identity, shuffled and oracle map controls. All 210 archives decode exactly. Five seeds per regime, disjoint alignment and map-only evaluation rows. At ±24 noise and on independent rows the fitted shared codec fails to beat the best direct baseline in any seed. The opportunity returns to `needs-source` until real checkpoint access and an independent held-out task protocol are established. No model-level speed, compression or accuracy claim.
+
+## Adaptive lossless archive (stage 3)
+
+The [adaptive codec experiment](https://github.com/Svyable/frontier-lab/tree/main/experiments/atlas-adaptive) adds actual Node DEFLATE and Brotli controls, mixed-relatedness fixtures, and per-view encoding choices with full headers, transform and residual accounting. CI executes 40 fixtures with 14 archive candidates each; selection uses actual bytes, not a prediction of unseen compression. Numerical results are pending a completed workflow artifact; no real-model performance claim. The next gate remains pinned real checkpoint features and held-out functional tasks.
