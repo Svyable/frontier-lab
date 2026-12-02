@@ -1,0 +1,228 @@
+{
+  "version": 1,
+  "asOf": "2026-12-01",
+  "method": "Editorial 0–5 scores, weighted prioritization only. Ready means a bounded design can start, not proof of efficacy or permission to spend. Unknown evidence cannot pass a readiness gate.",
+  "criteria": [
+    {
+      "id": "mechanism",
+      "weight": 30,
+      "label": "Distinct, complementary mechanisms"
+    },
+    {
+      "id": "evidence",
+      "weight": 20,
+      "label": "Source and local evidence strength"
+    },
+    {
+      "id": "testability",
+      "weight": 25,
+      "label": "Controlled falsifiable experiment"
+    },
+    {
+      "id": "feasibility",
+      "weight": 15,
+      "label": "Available data and compute"
+    },
+    {
+      "id": "value",
+      "weight": 10,
+      "label": "Reusable result even if negative"
+    }
+  ],
+  "opportunities": [
+    {
+      "id": "quotient-pilot",
+      "title": "Shared basis + residual archive",
+      "nodes": [
+        "plato",
+        "quotient",
+        "wtable",
+        "golf"
+      ],
+      "gate": "ready",
+      "scores": {
+        "mechanism": 4,
+        "evidence": 2,
+        "testability": 5,
+        "feasibility": 5,
+        "value": 4
+      },
+      "question": "Do shared representations plus explicit transforms reduce total storage at matched error?",
+      "design": "Synthetic multi-view feature tables; train maps on anchors only; test on disjoint rows.",
+      "controls": "Direct int8 per view; identity map; shuffled anchors; high-residual regime.",
+      "metrics": "All serialized bytes, held-out RMSE, cosine retrieval, full encoding/decoding cost.",
+      "falsifier": "Reject compression if shared archive is not smaller than direct storage at comparable held-out error.",
+      "resources": "CPU only; generated data; no model downloads.",
+      "artifact": "experiments/atlas-quotient/run.js"
+    },
+    {
+      "id": "latent-relay",
+      "title": "Latent relay versus text",
+      "nodes": [
+        "plato",
+        "statebridge",
+        "relay"
+      ],
+      "gate": "needs-source",
+      "scores": {
+        "mechanism": 5,
+        "evidence": 2,
+        "testability": 4,
+        "feasibility": 2,
+        "value": 5
+      },
+      "question": "Can a latent packet carry useful task information between open-weight models?",
+      "design": "Frozen models, held-out facts and task families; exact layer and tokenizer compatibility.",
+      "controls": "Text relay at matched budget; identity/random maps; no relay.",
+      "metrics": "Task accuracy, message bytes, end-to-end latency, failure rate.",
+      "falsifier": "Reject if transfer fails to improve accuracy at comparable total latency or bytes.",
+      "resources": "Needs reviewed model licenses, pinned checkpoints and authorized available compute.",
+      "artifact": null
+    },
+    {
+      "id": "typed-fastpath",
+      "title": "Explicit policy + neural scoring",
+      "nodes": [
+        "proofroute",
+        "decision",
+        "oracle"
+      ],
+      "gate": "ready",
+      "scores": {
+        "mechanism": 3,
+        "evidence": 4,
+        "testability": 5,
+        "feasibility": 5,
+        "value": 3
+      },
+      "question": "Can explicit routing reduce inference cost without unsafe policy mistakes?",
+      "design": "Extend deterministic executable fixtures with held-out policy families.",
+      "controls": "Neural-only scorer; explicit-only policy; abstaining hybrid.",
+      "metrics": "Exact correctness, selective risk, coverage, full latency.",
+      "falsifier": "Reject if hybrid correctness regresses or fallback wipes out speed gain.",
+      "resources": "CPU fixture extension; neural comparison needs existing local MLX runtime.",
+      "artifact": null
+    },
+    {
+      "id": "stable-loop",
+      "title": "Adaptive-depth stability",
+      "nodes": [
+        "edge",
+        "mlxloop",
+        "lyap"
+      ],
+      "gate": "needs-source",
+      "scores": {
+        "mechanism": 4,
+        "evidence": 3,
+        "testability": 4,
+        "feasibility": 3,
+        "value": 4
+      },
+      "question": "Can finite-time dynamics identify useful stopping depths?",
+      "design": "Freeze looped-core checkpoints; hold out retrieval lengths and seeds.",
+      "controls": "Fixed-depth, confidence-only and random stopping at matched compute.",
+      "metrics": "Accuracy versus operations, perturbation growth and premature-stop error.",
+      "falsifier": "Reject if stability adds no held-out predictive value.",
+      "resources": "Needs actual checkpoint access and pinned MLX environment.",
+      "artifact": null
+    },
+    {
+      "id": "cross-scroll",
+      "title": "Cross-checkpoint ink features",
+      "nodes": [
+        "plato",
+        "scroll",
+        "neuralcompression"
+      ],
+      "gate": "blocked",
+      "scores": {
+        "mechanism": 5,
+        "evidence": 2,
+        "testability": 4,
+        "feasibility": 1,
+        "value": 5
+      },
+      "question": "Can aligned scientific feature spaces preserve ink signal across checkpoints?",
+      "design": "Fit alignment on training scrolls; evaluate on disjoint scroll identities.",
+      "controls": "Raw donor, direct target, random alignment, matched-dimensional PCA.",
+      "metrics": "Held-out ink metrics, feature bytes and provenance leakage probes.",
+      "falsifier": "Reject if improvement disappears under scroll-disjoint evaluation.",
+      "resources": "Needs authorized data, checkpoint provenance and compute; do not disturb prize work.",
+      "artifact": null
+    },
+    {
+      "id": "proof-transfer",
+      "title": "Proof technique relay",
+      "nodes": [
+        "plato",
+        "project100",
+        "proofbot",
+        "formal"
+      ],
+      "gate": "needs-source",
+      "scores": {
+        "mechanism": 4,
+        "evidence": 2,
+        "testability": 4,
+        "feasibility": 2,
+        "value": 5
+      },
+      "question": "Can transferred representations aid lemma selection on previously failed formal problems?",
+      "design": "Freeze theorem families before evaluation; compare candidate suggestion with verified outcomes.",
+      "controls": "Text retrieval, no donor, shuffled maps; equal inference budget.",
+      "metrics": "Lean-checked progress, invalid lemma rate, cost.",
+      "falsifier": "Reject if no gain in checked progress or invalid suggestions rise.",
+      "resources": "Needs open checkpoint access and independently pinned formal fixtures.",
+      "artifact": null
+    },
+    {
+      "id": "weight-v-activation",
+      "title": "Weight vs activation alignment",
+      "nodes": [
+        "plato",
+        "rebasin",
+        "mergekit"
+      ],
+      "gate": "needs-source",
+      "scores": {
+        "mechanism": 4,
+        "evidence": 2,
+        "testability": 4,
+        "feasibility": 3,
+        "value": 4
+      },
+      "question": "Do weight-space permutation and activation alignment solve complementary compatibility problems?",
+      "design": "Use compatible same-architecture models first; evaluate held-out behavior.",
+      "controls": "Unaligned merge, weight permutation alone, activation rotation alone.",
+      "metrics": "Task regressions, functional transfer, alignment cost.",
+      "falsifier": "Reject complementarity if combining methods adds no functional gain.",
+      "resources": "Needs pinned weights and documented architecture compatibility.",
+      "artifact": null
+    },
+    {
+      "id": "budget-tables",
+      "title": "Frozen tables under a byte budget",
+      "nodes": [
+        "wtable",
+        "tablepilot",
+        "golf"
+      ],
+      "gate": "needs-source",
+      "scores": {
+        "mechanism": 4,
+        "evidence": 3,
+        "testability": 5,
+        "feasibility": 4,
+        "value": 4
+      },
+      "question": "Do compiled priors outperform learned parameters at equal total bytes?",
+      "design": "Use existing lab pilot rather than duplicate it; freeze matched corpus split and budget.",
+      "controls": "Neural-only, table-only, hybrid, matched total unique training data.",
+      "metrics": "Held-out bits per symbol, full archive bytes, wall time.",
+      "falsifier": "Reject if gains disappear under matched data or complete artifact accounting.",
+      "resources": "Inspect merged pilot results first; no paid training.",
+      "artifact": null
+    }
+  ]
+}
