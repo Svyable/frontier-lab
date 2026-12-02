@@ -17,3 +17,9 @@ Weights-as-Code compiles frozen corpus statistics; Plato's Key maps existing hid
 ## Local use
 
 Run `python3 -m http.server 8000 --directory docs` then open http://localhost:8000/. No CDN or external JS. The public site requires GitHub Pages source set to GitHub Actions. Source updates must pass atlas validation before deploy. No training, upstream copying, HF publishing or spending is authorized by this graph.
+
+## Convergence (v2)
+
+The [Convergence page](convergence.html) computes Jaccard set overlap on four separate axes: curated mechanism tags, README technology mentions, selective manifest mentions, and their union. Source records preserve Git blob SHA, path and browsing URL; blob hashes identify content, while branch URLs may move. No source text is redistributed. Technology mentions were extracted from retrieved files by bounded keyword matching and selective manual disambiguation (for example a package namespace containing `lean` was excluded); they are not parsed dependency declarations or version compatibility evidence. Empty observed sets return unknown, not zero. The current manifest sample is incomplete; an unavailable file is not proof of its absence. Source data is a dated snapshot, not a live scan.
+
+At a chosen threshold, connected components are computed by graph traversal. This is single-linkage clustering: chaining can group pairs whose direct overlap is below threshold. One-hop neighborhoods overlap. The ranking only measures overlap and offers research questions, not validated integration opportunities. The matrix, neighborhood computation and source joins are covered by Node tests. Future work: package-aware extraction with version constraints, license provenance, independently reviewed mechanism annotations, and text-embedding comparison against held-out relevance judgments.

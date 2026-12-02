@@ -1,0 +1,161 @@
+{
+  "records": [
+    {
+      "id": "statebridge",
+      "repository": "YanwenPneg/StateBridge",
+      "sources": [
+        {
+          "path": "requirements.txt",
+          "kind": "manifest",
+          "blob_sha": "cf1083baa3eaca00ce33594206935174040ea583",
+          "url": "https://github.com/YanwenPneg/StateBridge/blob/main/requirements.txt",
+          "tags": [
+            "PyTorch",
+            "NumPy",
+            "Hugging Face"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wtable",
+      "repository": "Kim-Ai-gpu/wtable-lm",
+      "sources": [],
+      "unretrieved": [
+        "pyproject.toml"
+      ]
+    },
+    {
+      "id": "golf",
+      "repository": "openai/parameter-golf",
+      "sources": [
+        {
+          "path": "requirements.txt",
+          "kind": "manifest",
+          "blob_sha": "911b0e52f03d0b2cf148e986b1ef8ad1ef8f7842",
+          "url": "https://github.com/openai/parameter-golf/blob/main/requirements.txt",
+          "tags": [
+            "PyTorch",
+            "NumPy",
+            "Hugging Face"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rebasin",
+      "repository": "samuela/git-re-basin",
+      "sources": [],
+      "unretrieved": [
+        "requirements.txt"
+      ]
+    },
+    {
+      "id": "mergekit",
+      "repository": "arcee-ai/mergekit",
+      "sources": [
+        {
+          "path": "pyproject.toml",
+          "kind": "manifest",
+          "blob_sha": "d54cdfabe3a2458ff9bc37a7d91471b24f767be8",
+          "url": "https://github.com/arcee-ai/mergekit/blob/main/pyproject.toml",
+          "tags": [
+            "Python",
+            "PyTorch",
+            "SciPy",
+            "Hugging Face",
+            "safetensors"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flashinfer",
+      "repository": "flashinfer-ai/flashinfer",
+      "sources": [
+        {
+          "path": "pyproject.toml",
+          "kind": "manifest",
+          "blob_sha": "4cea41f050bf0cf53ad5b2eda9aa12931879b20f",
+          "url": "https://github.com/flashinfer-ai/flashinfer/blob/main/pyproject.toml",
+          "tags": [
+            "Python",
+            "PyTorch",
+            "CUDA",
+            "safetensors"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vllm",
+      "repository": "vllm-project/vllm",
+      "sources": [
+        {
+          "path": "pyproject.toml",
+          "kind": "manifest",
+          "blob_sha": "b29656e45eae61f749a98581bcd1e626bdffccf7",
+          "url": "https://github.com/vllm-project/vllm/blob/main/pyproject.toml",
+          "tags": [
+            "Python",
+            "PyTorch",
+            "NumPy",
+            "CUDA",
+            "Rust"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scroll",
+      "repository": "Svyable/scrollq",
+      "sources": [
+        {
+          "path": "pyproject.toml",
+          "kind": "manifest",
+          "blob_sha": "60a5d9d9b77796d6e97dbc92516060844307486b",
+          "url": "https://github.com/Svyable/scrollq/blob/main/pyproject.toml",
+          "tags": [
+            "Python",
+            "NumPy",
+            "SciPy"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gems",
+      "repository": "Svyable/GEMS-CONTEST",
+      "sources": [
+        {
+          "path": "pyproject.toml",
+          "kind": "manifest",
+          "blob_sha": "347712ca95452aa339ec7354ed6cdf2b185bd312",
+          "url": "https://github.com/Svyable/GEMS-CONTEST/blob/main/pyproject.toml",
+          "tags": [
+            "Python",
+            "PyTorch",
+            "NumPy",
+            "SciPy",
+            "scikit-learn"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "formal",
+      "repository": "google-deepmind/formal-conjectures",
+      "sources": [
+        {
+          "path": "lakefile.toml",
+          "kind": "manifest",
+          "blob_sha": "60747447a0d682d104038a393118e7d36d334199",
+          "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/lakefile.toml",
+          "tags": [
+            "Lean"
+          ]
+        }
+      ]
+    }
+  ]
+}

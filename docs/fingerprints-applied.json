@@ -1,0 +1,168 @@
+{
+  "records": [
+    {
+      "id": "flashinfer",
+      "repository": "flashinfer-ai/flashinfer",
+      "sources": [
+        {
+          "path": "README.md",
+          "kind": "readme",
+          "blob_sha": "d42c09155600e336afec08fd4ae23eeacdb6cec4",
+          "url": "https://github.com/flashinfer-ai/flashinfer/blob/main/README.md",
+          "tags": [
+            "Python",
+            "PyTorch",
+            "CUDA",
+            "Hugging Face"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vllm",
+      "repository": "vllm-project/vllm",
+      "sources": [
+        {
+          "path": "README.md",
+          "kind": "readme",
+          "blob_sha": "d01261427d0535d9e8f2494f1fc6704e6488bbf4",
+          "url": "https://github.com/vllm-project/vllm/blob/main/README.md",
+          "tags": [
+            "PyTorch",
+            "CUDA",
+            "Triton",
+            "Hugging Face"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "benchmarks",
+      "repository": "Svyable/benchmarks",
+      "sources": [
+        {
+          "path": "README.md",
+          "kind": "readme",
+          "blob_sha": "54723883af5bb698e9acd7544151590600c25a46",
+          "url": "https://github.com/Svyable/benchmarks/blob/main/README.md",
+          "tags": []
+        }
+      ]
+    },
+    {
+      "id": "proofbot",
+      "repository": "Svyable/proofbot",
+      "sources": [
+        {
+          "path": "README.md",
+          "kind": "readme",
+          "blob_sha": "43b32a42cbeff574f71c429fe075612dde3e1435",
+          "url": "https://github.com/Svyable/proofbot/blob/main/README.md",
+          "tags": [
+            "Python"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "formal",
+      "repository": "google-deepmind/formal-conjectures",
+      "sources": [
+        {
+          "path": "README.md",
+          "kind": "readme",
+          "blob_sha": "29ba0c01538ecfbd8ef0f5383200f6230014073f",
+          "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/README.md",
+          "tags": [
+            "Lean",
+            "GitHub Actions"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scroll",
+      "repository": "Svyable/scrollq",
+      "sources": [
+        {
+          "path": "README.md",
+          "kind": "readme",
+          "blob_sha": "f42d493b71dec48cf7865dde066a158b4d815ad0",
+          "url": "https://github.com/Svyable/scrollq/blob/main/README.md",
+          "tags": [
+            "Python",
+            "NumPy",
+            "CUDA",
+            "Hugging Face",
+            "Docker"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gems",
+      "repository": "Svyable/GEMS-CONTEST",
+      "sources": [
+        {
+          "path": "README.md",
+          "kind": "readme",
+          "blob_sha": "c7ee610e5966210568e1bbbc7fcd04dd9f448e2b",
+          "url": "https://github.com/Svyable/GEMS-CONTEST/blob/main/README.md",
+          "tags": [
+            "Python"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "materials",
+      "repository": "Svyable/super-materials",
+      "sources": [
+        {
+          "path": "README.md",
+          "kind": "readme",
+          "blob_sha": "a1b0f5aff40ff22ed78fa972a3cf8a9029a0d287",
+          "url": "https://github.com/Svyable/super-materials/blob/main/README.md",
+          "tags": [
+            "Python"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "project100",
+      "repository": "Svyable/100",
+      "sources": [
+        {
+          "path": "README.md",
+          "kind": "readme",
+          "blob_sha": "40d1c6415624cffc0dceabc3f6780ee5da1e5c05",
+          "url": "https://github.com/Svyable/100/blob/main/README.md",
+          "tags": [
+            "Python",
+            "SciPy",
+            "C++",
+            "Lean",
+            "JavaScript",
+            "GitHub Actions"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "agents",
+      "repository": "Svyable/agents",
+      "sources": [
+        {
+          "path": "README.md",
+          "kind": "readme",
+          "blob_sha": "3632743cd0d327dd47aef2269ca924d2f568cae2",
+          "url": "https://github.com/Svyable/agents/blob/main/README.md",
+          "tags": [
+            "JavaScript"
+          ]
+        }
+      ]
+    }
+  ]
+}
