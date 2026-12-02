@@ -16,6 +16,8 @@ jobs:
         working-directory: experiments/weights-as-code-pilot
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -24,6 +26,8 @@ jobs:
       - run: python context_ablation.py > context-report.json
       - run: python hot_swap.py > hot-swap-report.json
       - run: python causal_router.py > router-report.json
+      - run: python real_text.py > real-text-report.json
+      - run: python -c 'import json; r=json.load(open("real-text-report.json")); print(json.dumps({"source_commit":r["source_commit"],"vocabulary":r["vocabulary"],"manifest":r["manifest"],"mean":r["mean"]}, indent=2))'
       - run: python -c 'import json; print(json.dumps(json.load(open("router-report.json"))["mean"], indent=2))'
       - run: python -c 'import json; print(json.dumps(json.load(open("hot-swap-report.json"))["mean"], indent=2))'
       - run: python -c 'import json; print(json.dumps(json.load(open("context-report.json"))["mean"], indent=2))'
@@ -35,3 +39,4 @@ jobs:
             experiments/weights-as-code-pilot/context-report.json
             experiments/weights-as-code-pilot/hot-swap-report.json
             experiments/weights-as-code-pilot/router-report.json
+            experiments/weights-as-code-pilot/real-text-report.json
