@@ -16,6 +16,8 @@ jobs:
       - name: Validate graph and JavaScript
         run: |
           node --check docs/atlas.js
+          node --check docs/convergence.js
+          node --test docs/overlap.test.js
           python3 - <<'PY'
           import json, re
           from pathlib import Path
