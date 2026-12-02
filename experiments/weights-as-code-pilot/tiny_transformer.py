@@ -6,6 +6,7 @@ import math
 from pathlib import Path
 import random
 import statistics
+import struct
 import subprocess
 import time
 
@@ -74,6 +75,16 @@ def schedule(n, seed, steps=STEPS):
         result.extend(order)
     return torch.tensor(result[:steps*BATCH]).reshape(steps, BATCH)
 
+def tensor_bytes(tensor):
+    """Canonical little-endian payload for the supported CPU tensor dtypes."""
+    flat = tensor.detach().cpu().contiguous().reshape(-1).tolist()
+    fmt = {torch.float32: "f", torch.int8: "b", torch.uint8: "B"}[tensor.dtype]
+    return struct.pack("<" + str(len(flat)) + fmt, *flat)
+
+def tensor_digest(tensor):
+    meta = json.dumps({"shape":list(tensor.shape),"dtype":str(tensor.dtype)},sort_keys=True).encode()
+    return hashlib.sha256(meta+b"\0"+tensor_bytes(tensor)).hexdigest()
+
 class Bank:
     def __init__(self, values, quantized=False):
         values = values.detach().to(torch.float32).contiguous()
@@ -92,7 +103,47 @@ class Bank:
         return self.data.numel()*self.data.element_size()+(8 if self.quantized else 0)
 
     def digest(self):
-        return hashlib.sha256(self.data.numpy().tobytes()+float(self.scale).hex().encode()).hexdigest()
+        return hashlib.sha256(tensor_digest(self.data).encode()+struct.pack('<d',self.scale)).hexdigest()
+
+class SparseBank:
+    """Top-k logit entries per row, with a shared mean for omitted values.
+
+    Stores uint8 token IDs, int8 retained values and float32 omitted-row
+    means. Only selected rows are reconstructed; no persistent dense copy.
+    """
+    def __init__(self, values, k):
+        if values.shape != (2,V,V) or not 1 <= k < V or V > 256:
+            raise ValueError("invalid sparse bank shape or k")
+        values = values.detach().to(torch.float32).contiguous()
+        retained, indices = torch.topk(values,k,dim=-1)
+        self.ids = indices.to(torch.uint8).contiguous()
+        self.scale = max(float(retained.abs().max())/127,1e-12)
+        self.data = (retained/self.scale).round().clamp(-127,127).to(torch.int8)
+        self.floor = ((values.sum(-1)-retained.sum(-1))/(V-k)).contiguous()
+
+    def row(self, channel, tokens):
+        floor = self.floor[channel][tokens].unsqueeze(-1)
+        out = floor.expand(*floor.shape[:-1],V).clone()
+        out.scatter_(-1,self.ids[channel][tokens].long(),self.data[channel][tokens].float()*self.scale)
+        return out
+
+    def lookup(self,x):
+        last = self.row(0,x)
+        skip = torch.zeros_like(last)
+        skip[:,1:] = self.row(1,x[:,:-1])
+        return torch.stack((last,skip),dim=-2)
+
+    def bytes(self):
+        return sum(t.numel()*t.element_size() for t in (self.ids,self.data,self.floor))+8
+
+    def digest(self):
+        return hashlib.sha256("".join(tensor_digest(t) for t in (self.ids,self.data,self.floor)).encode()+struct.pack("<d",self.scale)).hexdigest()
+
+def model_digest(model):
+    h=hashlib.sha256()
+    for name,tensor in sorted(model.state_dict().items()):
+        h.update(name.encode()+b"\0"+tensor_digest(tensor).encode())
+    return h.hexdigest()
 
 def compile_bank(docs):
     t = torch.tensor(compile_tables(docs),dtype=torch.float32)
@@ -158,13 +209,16 @@ def experiment(docs,seed,steps=STEPS):
     quant=Bank(t,True)
     quant_seconds=time.perf_counter()-start
     wrong=Bank(torch.stack((t[0].roll(7,0),t[1].roll(19,0))))
-    original=[x.digest() for x in (raw,quant,wrong)]
+    sparse8,sparse16=SparseBank(t,8),SparseBank(t,16)
+    banks=(raw,quant,wrong,sparse8,sparse16)
+    original=[x.digest() for x in banks]
     train=blocks(docs["train"])
     all_data=blocks(docs["compile"]+docs["train"])
     dev,test=blocks(docs["dev"]),blocks(docs["test"])
     train_idx=schedule(len(train),seed,steps)
     all_idx=schedule(len(all_data),seed,steps)
     arms={}
+    post_training={}
     for name,rows,idx,bank,adaptive in (
         ("neural_train",train,train_idx,None,False),
         ("neural_all",all_data,all_idx,None,False),
@@ -191,8 +245,17 @@ def experiment(docs,seed,steps=STEPS):
                     "bank_bytes":bank.bytes() if bank else 0,"gradient_steps":len(idx),
                     "gradient_targets":len(idx)*BATCH*T,"fit_seconds":elapsed,
                     "dev":evaluate(model,bank,dev),"test":evaluate(model,bank,test)}
-    assert original==[x.digest() for x in (raw,quant,wrong)]
-    return {"seed":seed,"arms":arms,"compile_seconds":compile_seconds,"quant_seconds":quant_seconds,
+        if name in ("hybrid_fixed","hybrid_adaptive"):
+            checkpoint=model_digest(model)
+            post_training[name]={}
+            for fmt,alt in (("fp32",raw),("int8",quant),("sparse8",sparse8),("sparse16",sparse16),("no_bank",None)):
+                post_training[name][fmt]={"bank_bytes":alt.bytes() if alt else 0,
+                                         "model_sha256":checkpoint,
+                                         "dev":evaluate(model,alt,dev),
+                                         "test":evaluate(model,alt,test)}
+            assert checkpoint==model_digest(model)
+    assert original==[x.digest() for x in banks]
+    return {"seed":seed,"arms":arms,"post_training":post_training,"compile_seconds":compile_seconds,"quant_seconds":quant_seconds,
             "bank_hashes":original,"quant_max_abs_error":float((t-quant.data.float()*quant.scale).abs().max()),
             "quant_scale":quant.scale,"block_targets":{k:len(blocks(v))*T for k,v in docs.items()}}
 
@@ -210,9 +273,15 @@ def main():
     mean={a:{split:{m:statistics.mean(r["arms"][a][split][m] for r in runs)
                     for m in ("perplexity","bits_per_normalized_char","accuracy","eval_seconds")}
              for split in ("dev","test")} for a in runs[0]["arms"]}
+    compression_mean={arm:{fmt:{"bank_bytes":runs[0]["post_training"][arm][fmt]["bank_bytes"],
+                                **{split:{m:statistics.mean(r["post_training"][arm][fmt][split][m] for r in runs)
+                                          for m in ("perplexity","bits_per_normalized_char","accuracy","eval_seconds")}
+                                   for split in ("dev","test")}}
+                           for fmt in runs[0]["post_training"][arm]}
+                      for arm in runs[0]["post_training"]}
     print(json.dumps({"scope":"tiny Transformer, fresh related repository Markdown","pin":PIN,"manifest":manifest,
                       "torch":torch.__version__,"steps":args.steps,"context":T,"width":D,
-                      "runs":runs,"mean":mean},indent=2))
+                      "runs":runs,"mean":mean,"compression_mean":compression_mean},indent=2))
 
 if __name__=="__main__":
     main()
