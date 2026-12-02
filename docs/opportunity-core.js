@@ -1,0 +1,5 @@
+"use strict";
+(function(root){function score(o,criteria,weights={}){let sum=0,total=0;for(const c of criteria){const w=weights[c.id]??c.weight,v=o.scores[c.id];if(!Number.isFinite(w)||w<0||!Number.isInteger(v)||v<0||v>5)throw Error("Invalid weight or score");sum+=w*v;total+=w;}return total?100*sum/(5*total):null;}
+function rank(d,weights={},gate=""){return d.opportunities.filter(o=>!gate||o.gate===gate).map(o=>({...o,score:score(o,d.criteria,weights)})).sort((a,b)=>(b.score??-1)-(a.score??-1)||a.id.localeCompare(b.id));}
+function sensitivity(d,gate=""){const variants=[{},...d.criteria.flatMap(c=>[{[c.id]:0},{[c.id]:2*c.weight}])];const positions={};for(const v of variants)rank(d,v,gate).forEach((o,i)=>{(positions[o.id]??=[]).push(i+1);});return Object.fromEntries(Object.entries(positions).map(([id,p])=>[id,{best:Math.min(...p),worst:Math.max(...p),runs:p.length}]));}
+const api={score,rank,sensitivity};if(typeof module!=="undefined"&&module.exports)module.exports=api;else root.Opportunity=api;})(globalThis);

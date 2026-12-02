@@ -1,0 +1,1025 @@
+{
+  "protocol": {
+    "rows": 256,
+    "dimensions": 16,
+    "views": 4,
+    "anchorRows": 64,
+    "seeds": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "residualRates": [
+      0,
+      0.02,
+      0.1,
+      0.5,
+      1
+    ],
+    "note": "Integer synthetic feature arrays; signed permutations fit only on anchors; full archive stored including header/map/residuals. Exact direct int8 baseline. No entropy codec, general rotation, neural evaluation, retrieval task or runtime measurement."
+  },
+  "rows": [
+    {
+      "seed": 1,
+      "rate": 0,
+      "method": "direct",
+      "bytes": 16392,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 1,
+      "rate": 0,
+      "method": "aligned+residual",
+      "bytes": 4212,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 1,
+      "rate": 0,
+      "method": "identity+residual",
+      "bytes": 52968,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 1,
+      "rate": 0,
+      "method": "shuffled+residual",
+      "bytes": 50924,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 1,
+      "rate": 0,
+      "method": "aligned-no-residual",
+      "bytes": 4212,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 1,
+      "rate": 0.02,
+      "method": "direct",
+      "bytes": 16392,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 1,
+      "rate": 0.02,
+      "method": "aligned+residual",
+      "bytes": 5244,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 1,
+      "rate": 0.02,
+      "method": "identity+residual",
+      "bytes": 50932,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 1,
+      "rate": 0.02,
+      "method": "shuffled+residual",
+      "bytes": 51920,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 1,
+      "rate": 0.02,
+      "method": "aligned-no-residual",
+      "bytes": 4212,
+      "heldoutRMSE": 0.37304176207229134,
+      "heldoutMax": 3
+    },
+    {
+      "seed": 1,
+      "rate": 0.1,
+      "method": "direct",
+      "bytes": 16392,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 1,
+      "rate": 0.1,
+      "method": "aligned+residual",
+      "bytes": 9152,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 1,
+      "rate": 0.1,
+      "method": "identity+residual",
+      "bytes": 52008,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 1,
+      "rate": 0.1,
+      "method": "shuffled+residual",
+      "bytes": 52004,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 1,
+      "rate": 0.1,
+      "method": "aligned-no-residual",
+      "bytes": 4212,
+      "heldoutRMSE": 0.8078291221694103,
+      "heldoutMax": 3
+    },
+    {
+      "seed": 1,
+      "rate": 0.5,
+      "method": "direct",
+      "bytes": 16392,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 1,
+      "rate": 0.5,
+      "method": "aligned+residual",
+      "bytes": 28692,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 1,
+      "rate": 0.5,
+      "method": "identity+residual",
+      "bytes": 52360,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 1,
+      "rate": 0.5,
+      "method": "shuffled+residual",
+      "bytes": 52372,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 1,
+      "rate": 0.5,
+      "method": "aligned-no-residual",
+      "bytes": 4212,
+      "heldoutRMSE": 1.834723667885712,
+      "heldoutMax": 3
+    },
+    {
+      "seed": 1,
+      "rate": 1,
+      "method": "direct",
+      "bytes": 16392,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 1,
+      "rate": 1,
+      "method": "aligned+residual",
+      "bytes": 53364,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 1,
+      "rate": 1,
+      "method": "identity+residual",
+      "bytes": 52936,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 1,
+      "rate": 1,
+      "method": "shuffled+residual",
+      "bytes": 52832,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 1,
+      "rate": 1,
+      "method": "aligned-no-residual",
+      "bytes": 4212,
+      "heldoutRMSE": 2.598076211353316,
+      "heldoutMax": 3
+    },
+    {
+      "seed": 2,
+      "rate": 0,
+      "method": "direct",
+      "bytes": 16392,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 2,
+      "rate": 0,
+      "method": "aligned+residual",
+      "bytes": 4212,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 2,
+      "rate": 0,
+      "method": "identity+residual",
+      "bytes": 51880,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 2,
+      "rate": 0,
+      "method": "shuffled+residual",
+      "bytes": 51852,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 2,
+      "rate": 0,
+      "method": "aligned-no-residual",
+      "bytes": 4212,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 2,
+      "rate": 0.02,
+      "method": "direct",
+      "bytes": 16392,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 2,
+      "rate": 0.02,
+      "method": "aligned+residual",
+      "bytes": 5172,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 2,
+      "rate": 0.02,
+      "method": "identity+residual",
+      "bytes": 51924,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 2,
+      "rate": 0.02,
+      "method": "shuffled+residual",
+      "bytes": 52872,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 2,
+      "rate": 0.02,
+      "method": "aligned-no-residual",
+      "bytes": 4212,
+      "heldoutRMSE": 0.3640993811790951,
+      "heldoutMax": 3
+    },
+    {
+      "seed": 2,
+      "rate": 0.1,
+      "method": "direct",
+      "bytes": 16392,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 2,
+      "rate": 0.1,
+      "method": "aligned+residual",
+      "bytes": 9024,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 2,
+      "rate": 0.1,
+      "method": "identity+residual",
+      "bytes": 51996,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 2,
+      "rate": 0.1,
+      "method": "shuffled+residual",
+      "bytes": 51040,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 2,
+      "rate": 0.1,
+      "method": "aligned-no-residual",
+      "bytes": 4212,
+      "heldoutRMSE": 0.8199776102126204,
+      "heldoutMax": 3
+    },
+    {
+      "seed": 2,
+      "rate": 0.5,
+      "method": "direct",
+      "bytes": 16392,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 2,
+      "rate": 0.5,
+      "method": "aligned+residual",
+      "bytes": 28848,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 2,
+      "rate": 0.5,
+      "method": "identity+residual",
+      "bytes": 51912,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 2,
+      "rate": 0.5,
+      "method": "shuffled+residual",
+      "bytes": 52000,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 2,
+      "rate": 0.5,
+      "method": "aligned-no-residual",
+      "bytes": 4212,
+      "heldoutRMSE": 1.841497564823261,
+      "heldoutMax": 3
+    },
+    {
+      "seed": 2,
+      "rate": 1,
+      "method": "direct",
+      "bytes": 16392,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 2,
+      "rate": 1,
+      "method": "aligned+residual",
+      "bytes": 53364,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 2,
+      "rate": 1,
+      "method": "identity+residual",
+      "bytes": 52864,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 2,
+      "rate": 1,
+      "method": "shuffled+residual",
+      "bytes": 52856,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 2,
+      "rate": 1,
+      "method": "aligned-no-residual",
+      "bytes": 4212,
+      "heldoutRMSE": 2.598076211353316,
+      "heldoutMax": 3
+    },
+    {
+      "seed": 3,
+      "rate": 0,
+      "method": "direct",
+      "bytes": 16392,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 3,
+      "rate": 0,
+      "method": "aligned+residual",
+      "bytes": 4212,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 3,
+      "rate": 0,
+      "method": "identity+residual",
+      "bytes": 51812,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 3,
+      "rate": 0,
+      "method": "shuffled+residual",
+      "bytes": 52836,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 3,
+      "rate": 0,
+      "method": "aligned-no-residual",
+      "bytes": 4212,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 3,
+      "rate": 0.02,
+      "method": "direct",
+      "bytes": 16392,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 3,
+      "rate": 0.02,
+      "method": "aligned+residual",
+      "bytes": 5268,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 3,
+      "rate": 0.02,
+      "method": "identity+residual",
+      "bytes": 51872,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 3,
+      "rate": 0.02,
+      "method": "shuffled+residual",
+      "bytes": 52872,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 3,
+      "rate": 0.02,
+      "method": "aligned-no-residual",
+      "bytes": 4212,
+      "heldoutRMSE": 0.3846416757840991,
+      "heldoutMax": 3
+    },
+    {
+      "seed": 3,
+      "rate": 0.1,
+      "method": "direct",
+      "bytes": 16392,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 3,
+      "rate": 0.1,
+      "method": "aligned+residual",
+      "bytes": 9256,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 3,
+      "rate": 0.1,
+      "method": "identity+residual",
+      "bytes": 52844,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 3,
+      "rate": 0.1,
+      "method": "shuffled+residual",
+      "bytes": 52828,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 3,
+      "rate": 0.1,
+      "method": "aligned-no-residual",
+      "bytes": 4212,
+      "heldoutRMSE": 0.8367767399372428,
+      "heldoutMax": 3
+    },
+    {
+      "seed": 3,
+      "rate": 0.5,
+      "method": "direct",
+      "bytes": 16392,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 3,
+      "rate": 0.5,
+      "method": "aligned+residual",
+      "bytes": 28884,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 3,
+      "rate": 0.5,
+      "method": "identity+residual",
+      "bytes": 51808,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 3,
+      "rate": 0.5,
+      "method": "shuffled+residual",
+      "bytes": 52948,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 3,
+      "rate": 0.5,
+      "method": "aligned-no-residual",
+      "bytes": 4212,
+      "heldoutRMSE": 1.8466608378367697,
+      "heldoutMax": 3
+    },
+    {
+      "seed": 3,
+      "rate": 1,
+      "method": "direct",
+      "bytes": 16392,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 3,
+      "rate": 1,
+      "method": "aligned+residual",
+      "bytes": 53364,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 3,
+      "rate": 1,
+      "method": "identity+residual",
+      "bytes": 52956,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 3,
+      "rate": 1,
+      "method": "shuffled+residual",
+      "bytes": 52932,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 3,
+      "rate": 1,
+      "method": "aligned-no-residual",
+      "bytes": 4212,
+      "heldoutRMSE": 2.598076211353316,
+      "heldoutMax": 3
+    },
+    {
+      "seed": 4,
+      "rate": 0,
+      "method": "direct",
+      "bytes": 16392,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 4,
+      "rate": 0,
+      "method": "aligned+residual",
+      "bytes": 4212,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 4,
+      "rate": 0,
+      "method": "identity+residual",
+      "bytes": 52908,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 4,
+      "rate": 0,
+      "method": "shuffled+residual",
+      "bytes": 52924,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 4,
+      "rate": 0,
+      "method": "aligned-no-residual",
+      "bytes": 4212,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 4,
+      "rate": 0.02,
+      "method": "direct",
+      "bytes": 16392,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 4,
+      "rate": 0.02,
+      "method": "aligned+residual",
+      "bytes": 5096,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 4,
+      "rate": 0.02,
+      "method": "identity+residual",
+      "bytes": 52788,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 4,
+      "rate": 0.02,
+      "method": "shuffled+residual",
+      "bytes": 51852,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 4,
+      "rate": 0.02,
+      "method": "aligned-no-residual",
+      "bytes": 4212,
+      "heldoutRMSE": 0.36005370693134103,
+      "heldoutMax": 3
+    },
+    {
+      "seed": 4,
+      "rate": 0.1,
+      "method": "direct",
+      "bytes": 16392,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 4,
+      "rate": 0.1,
+      "method": "aligned+residual",
+      "bytes": 9048,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 4,
+      "rate": 0.1,
+      "method": "identity+residual",
+      "bytes": 52776,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 4,
+      "rate": 0.1,
+      "method": "shuffled+residual",
+      "bytes": 52836,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 4,
+      "rate": 0.1,
+      "method": "aligned-no-residual",
+      "bytes": 4212,
+      "heldoutRMSE": 0.8109962045225613,
+      "heldoutMax": 3
+    },
+    {
+      "seed": 4,
+      "rate": 0.5,
+      "method": "direct",
+      "bytes": 16392,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 4,
+      "rate": 0.5,
+      "method": "aligned+residual",
+      "bytes": 28964,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 4,
+      "rate": 0.5,
+      "method": "identity+residual",
+      "bytes": 52864,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 4,
+      "rate": 0.5,
+      "method": "shuffled+residual",
+      "bytes": 52892,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 4,
+      "rate": 0.5,
+      "method": "aligned-no-residual",
+      "bytes": 4212,
+      "heldoutRMSE": 1.8494350911156627,
+      "heldoutMax": 3
+    },
+    {
+      "seed": 4,
+      "rate": 1,
+      "method": "direct",
+      "bytes": 16392,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 4,
+      "rate": 1,
+      "method": "aligned+residual",
+      "bytes": 53364,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 4,
+      "rate": 1,
+      "method": "identity+residual",
+      "bytes": 52904,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 4,
+      "rate": 1,
+      "method": "shuffled+residual",
+      "bytes": 52916,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 4,
+      "rate": 1,
+      "method": "aligned-no-residual",
+      "bytes": 4212,
+      "heldoutRMSE": 2.598076211353316,
+      "heldoutMax": 3
+    },
+    {
+      "seed": 5,
+      "rate": 0,
+      "method": "direct",
+      "bytes": 16392,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 5,
+      "rate": 0,
+      "method": "aligned+residual",
+      "bytes": 4212,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 5,
+      "rate": 0,
+      "method": "identity+residual",
+      "bytes": 51832,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 5,
+      "rate": 0,
+      "method": "shuffled+residual",
+      "bytes": 49816,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 5,
+      "rate": 0,
+      "method": "aligned-no-residual",
+      "bytes": 4212,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 5,
+      "rate": 0.02,
+      "method": "direct",
+      "bytes": 16392,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 5,
+      "rate": 0.02,
+      "method": "aligned+residual",
+      "bytes": 5152,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 5,
+      "rate": 0.02,
+      "method": "identity+residual",
+      "bytes": 51856,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 5,
+      "rate": 0.02,
+      "method": "shuffled+residual",
+      "bytes": 51860,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 5,
+      "rate": 0.02,
+      "method": "aligned-no-residual",
+      "bytes": 4212,
+      "heldoutRMSE": 0.3590351654086268,
+      "heldoutMax": 3
+    },
+    {
+      "seed": 5,
+      "rate": 0.1,
+      "method": "direct",
+      "bytes": 16392,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 5,
+      "rate": 0.1,
+      "method": "aligned+residual",
+      "bytes": 9028,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 5,
+      "rate": 0.1,
+      "method": "identity+residual",
+      "bytes": 49188,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 5,
+      "rate": 0.1,
+      "method": "shuffled+residual",
+      "bytes": 51036,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 5,
+      "rate": 0.1,
+      "method": "aligned-no-residual",
+      "bytes": 4212,
+      "heldoutRMSE": 0.8186366810893585,
+      "heldoutMax": 3
+    },
+    {
+      "seed": 5,
+      "rate": 0.5,
+      "method": "direct",
+      "bytes": 16392,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 5,
+      "rate": 0.5,
+      "method": "aligned+residual",
+      "bytes": 28564,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 5,
+      "rate": 0.5,
+      "method": "identity+residual",
+      "bytes": 51840,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 5,
+      "rate": 0.5,
+      "method": "shuffled+residual",
+      "bytes": 52440,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 5,
+      "rate": 0.5,
+      "method": "aligned-no-residual",
+      "bytes": 4212,
+      "heldoutRMSE": 1.826922681553601,
+      "heldoutMax": 3
+    },
+    {
+      "seed": 5,
+      "rate": 1,
+      "method": "direct",
+      "bytes": 16392,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 5,
+      "rate": 1,
+      "method": "aligned+residual",
+      "bytes": 53364,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 5,
+      "rate": 1,
+      "method": "identity+residual",
+      "bytes": 52936,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 5,
+      "rate": 1,
+      "method": "shuffled+residual",
+      "bytes": 52820,
+      "heldoutRMSE": 0,
+      "heldoutMax": 0
+    },
+    {
+      "seed": 5,
+      "rate": 1,
+      "method": "aligned-no-residual",
+      "bytes": 4212,
+      "heldoutRMSE": 2.598076211353316,
+      "heldoutMax": 3
+    }
+  ]
+}
