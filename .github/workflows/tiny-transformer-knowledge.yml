@@ -1,0 +1,31 @@
+name: Tiny Transformer knowledge fusion
+on:
+  pull_request:
+    paths:
+      - 'experiments/weights-as-code-pilot/**'
+      - '.github/workflows/tiny-transformer-knowledge.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cpu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: experiments/weights-as-code-pilot
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m unittest -v test_tiny_transformer.py
+      - run: python tiny_transformer.py > transformer-report.json
+      - run: python -c 'import json; r=json.load(open("transformer-report.json")); print(json.dumps({"pin":r["pin"],"torch":r["torch"],"mean":r["mean"],"seed0_costs":{k:{m:v[m] for m in ("parameters","parameter_bytes","bank_bytes","gradient_targets","fit_seconds")} for k,v in r["runs"][0]["arms"].items()}},indent=2))'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tiny-transformer-knowledge
+          path: experiments/weights-as-code-pilot/transformer-report.json
