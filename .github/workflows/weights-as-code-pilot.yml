@@ -27,6 +27,8 @@ jobs:
       - run: python hot_swap.py > hot-swap-report.json
       - run: python causal_router.py > router-report.json
       - run: python real_text.py > real-text-report.json
+      - run: python nonlinear.py > nonlinear-report.json
+      - run: python -c 'import json; r=json.load(open("nonlinear-report.json")); print(json.dumps({"source_commit":r["source_commit"],"base_params":r["base_params"],"gate_params":r["gate_params"],"nonlinear_mean":r["mean"],"test_gates":{k:[s["arms"][k]["test"]["mean_gates"] for s in r["runs"]] for k in r["mean"]}}, indent=2))'
       - run: python -c 'import json; r=json.load(open("real-text-report.json")); print(json.dumps({"source_commit":r["source_commit"],"vocabulary":r["vocabulary"],"manifest":r["manifest"],"mean":r["mean"]}, indent=2))'
       - run: python -c 'import json; print(json.dumps(json.load(open("router-report.json"))["mean"], indent=2))'
       - run: python -c 'import json; print(json.dumps(json.load(open("hot-swap-report.json"))["mean"], indent=2))'
@@ -40,3 +42,4 @@ jobs:
             experiments/weights-as-code-pilot/hot-swap-report.json
             experiments/weights-as-code-pilot/router-report.json
             experiments/weights-as-code-pilot/real-text-report.json
+            experiments/weights-as-code-pilot/nonlinear-report.json
