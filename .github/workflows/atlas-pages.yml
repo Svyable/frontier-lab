@@ -1,10 +1,10 @@
 name: Research Atlas
 on:
   pull_request:
-    paths: ['docs/**', '.github/workflows/atlas-pages.yml']
+    paths: ['docs/**', 'experiments/atlas-quotient/**', '.github/workflows/atlas-pages.yml']
   push:
     branches: [main]
-    paths: ['docs/**', '.github/workflows/atlas-pages.yml']
+    paths: ['docs/**', 'experiments/atlas-quotient/**', '.github/workflows/atlas-pages.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -17,7 +17,10 @@ jobs:
         run: |
           node --check docs/atlas.js
           node --check docs/convergence.js
-          node --test docs/overlap.test.js
+          node --check docs/opportunities.js
+          node --test docs/overlap.test.js docs/opportunities.test.js
+          node experiments/atlas-quotient/run.js > /tmp/atlas-quotient.json
+          diff -u experiments/atlas-quotient/results.json /tmp/atlas-quotient.json
           python3 - <<'PY'
           import json, re
           from pathlib import Path
