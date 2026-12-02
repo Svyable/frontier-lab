@@ -1,0 +1,61 @@
+name: Research Atlas
+on:
+  pull_request:
+    paths: ['docs/**', '.github/workflows/atlas-pages.yml']
+  push:
+    branches: [main]
+    paths: ['docs/**', '.github/workflows/atlas-pages.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate graph and JavaScript
+        run: |
+          node --check docs/atlas.js
+          python3 - <<'PY'
+          import json, re
+          from pathlib import Path
+          from urllib.parse import urlparse
+          d=json.loads(Path('docs/atlas.json').read_text())
+          ids=[n['id'] for n in d['nodes']]
+          cs=[c['id'] for c in d['clusters']]
+          assert len(ids)==len(set(ids)) and len(cs)==len(set(cs))
+          assert all(re.fullmatch(r'[a-z0-9-]+', x) for x in ids+cs)
+          for n in d['nodes']:
+              assert n['cluster'] in cs and n['status'] in {'reported','lab-pilot','negative','proposed'}
+              assert urlparse(n['url']).scheme=='https' and urlparse(n['url']).netloc
+              assert all(n[k] for k in ('label','type','summary','test','tags'))
+              assert len(n['tags'])==len(set(n['tags']))
+          pairs=set()
+          for e in d['edges']:
+              assert e['a'] in ids and e['b'] in ids and e['a']!=e['b'] and e['why'] and e['type']
+              pair=tuple(sorted([e['a'],e['b']]))
+              assert pair not in pairs
+              pairs.add(pair)
+          assert Path('docs/index.html').is_file()
+          print(f"validated {len(ids)} nodes, {len(pairs)} edges")
+          PY
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
