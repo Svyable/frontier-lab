@@ -1,5 +1,8 @@
 import unittest
-import torch
+try:
+    import torch
+except ImportError:
+    raise unittest.SkipTest('optional CPU PyTorch; run the dedicated Transformer workflow')
 from real_text import V, encode
 from tiny_transformer import (T, BATCH, Bank, TinyTransformer, compile_bank,
                               blocks, schedule, count, load_documents, experiment)
