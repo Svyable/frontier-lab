@@ -4,7 +4,7 @@ try:
 except ImportError:
     raise unittest.SkipTest('optional CPU PyTorch; run the dedicated Transformer workflow')
 from real_text import V, encode
-from tiny_transformer import (T, BATCH, Bank, TinyTransformer, compile_bank,
+from tiny_transformer import (T, BATCH, Bank, SparseBank, tensor_digest, TinyTransformer, compile_bank,
                               blocks, schedule, count, load_documents, experiment)
 
 class TransformerTests(unittest.TestCase):
@@ -28,6 +28,28 @@ class TransformerTests(unittest.TestCase):
         self.assertLess(q.bytes(),raw.bytes()/3)
         self.assertLessEqual(float((t-q.data.float()*q.scale).abs().max()),q.scale/2+1e-6)
 
+    def test_sparse_lookup_and_storage(self):
+        t=compile_bank([encode("the quick brown fox jumped over the fence")])
+        raw=Bank(t)
+        for k in (8,16):
+            bank=SparseBank(t,k)
+            self.assertLess(bank.bytes(),raw.bytes())
+            self.assertEqual(bank.digest(),SparseBank(t,k).digest())
+            x=torch.arange(V).reshape(1,-1)
+            rows=bank.lookup(x)
+            self.assertTrue(torch.isfinite(rows).all())
+            self.assertTrue(torch.equal(rows[:,0,1],torch.zeros((1,V))))
+            chosen=bank.ids[0].long()
+            actual=rows[0,:,0].gather(-1,chosen)
+            expected=t[0].gather(-1,chosen)
+            self.assertLessEqual(float((actual-expected).abs().max()),bank.scale/2+1e-6)
+
+    def test_hash_payload(self):
+        t=torch.tensor([1.,2.],dtype=torch.float32)
+        self.assertEqual(tensor_digest(t),tensor_digest(t.clone()))
+        self.assertNotEqual(tensor_digest(t),tensor_digest(t.reshape(1,2)))
+        self.assertNotEqual(tensor_digest(t),tensor_digest(t+1))
+
     def test_fresh_pin_and_schedule(self):
         docs,manifest=load_documents()
         self.assertEqual(sum(map(len,docs.values())),11)
@@ -39,7 +61,12 @@ class TransformerTests(unittest.TestCase):
     def test_smoke_matched(self):
         docs={k:[encode(s*10)] for k,s in zip(("compile","train","dev","test"),
                  ("compile letters ","train on these ","validate texts ","evaluate words "))}
-        arms=experiment(docs,11,1)["arms"]
+        result=experiment(docs,11,1)
+        arms=result["arms"]
+        for variants in result["post_training"].values():
+            self.assertEqual(len({v["model_sha256"] for v in variants.values()}),1)
+            self.assertLess(variants["sparse8"]["bank_bytes"],variants["fp32"]["bank_bytes"])
+            self.assertEqual(variants["no_bank"]["bank_bytes"],0)
         fixed=[v for k,v in arms.items() if not k.endswith("adaptive")]
         self.assertEqual(len({a["parameters"] for a in fixed}),1)
         self.assertEqual(len({a["gradient_targets"] for a in arms.values()}),1)
