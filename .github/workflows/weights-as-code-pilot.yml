@@ -21,7 +21,11 @@ jobs:
           python-version: '3.12'
       - run: python -m unittest -v
       - run: python pilot.py > report.json
+      - run: python context_ablation.py > context-report.json
+      - run: python -c 'import json; print(json.dumps(json.load(open("context-report.json"))["mean"], indent=2))'
       - uses: actions/upload-artifact@v4
         with:
           name: frozen-table-pilot
-          path: experiments/weights-as-code-pilot/report.json
+          path: |
+            experiments/weights-as-code-pilot/report.json
+            experiments/weights-as-code-pilot/context-report.json
