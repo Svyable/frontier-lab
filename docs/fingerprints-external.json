@@ -1,0 +1,142 @@
+{
+  "records": [
+    {
+      "id": "statebridge",
+      "repository": "YanwenPneg/StateBridge",
+      "sources": [
+        {
+          "path": "README.md",
+          "kind": "readme",
+          "blob_sha": "4c5652febcc44f1dfc6d629a517112153a3e978c",
+          "url": "https://github.com/YanwenPneg/StateBridge/blob/main/README.md",
+          "tags": [
+            "Python",
+            "PyTorch",
+            "CUDA",
+            "Hugging Face"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wtable",
+      "repository": "Kim-Ai-gpu/wtable-lm",
+      "sources": [
+        {
+          "path": "README.md",
+          "kind": "readme",
+          "blob_sha": "6e3fa89531eac99fc6d9fb4ac077b9224b5fe335",
+          "url": "https://github.com/Kim-Ai-gpu/wtable-lm/blob/main/README.md",
+          "tags": [
+            "Python",
+            "PyTorch",
+            "NumPy",
+            "CUDA",
+            "C++",
+            "Hugging Face"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "golf",
+      "repository": "openai/parameter-golf",
+      "sources": [
+        {
+          "path": "README.md",
+          "kind": "readme",
+          "blob_sha": "a23bbe941ade827418708a769678f109d620b7af",
+          "url": "https://github.com/openai/parameter-golf/blob/main/README.md",
+          "tags": [
+            "Python",
+            "MLX",
+            "NumPy",
+            "CUDA",
+            "Triton",
+            "Hugging Face"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rebasin",
+      "repository": "samuela/git-re-basin",
+      "sources": [
+        {
+          "path": "README.md",
+          "kind": "readme",
+          "blob_sha": "97a8dc7b1d75503dbb79ae23aa1947044b6260de",
+          "url": "https://github.com/samuela/git-re-basin/blob/main/README.md",
+          "tags": []
+        }
+      ]
+    },
+    {
+      "id": "mergekit",
+      "repository": "arcee-ai/mergekit",
+      "sources": [
+        {
+          "path": "README.md",
+          "kind": "readme",
+          "blob_sha": "f2dc014942b00db134b1771f365e9cf3c289fa8b",
+          "url": "https://github.com/arcee-ai/mergekit/blob/main/README.md",
+          "tags": [
+            "Python",
+            "PyTorch",
+            "CUDA",
+            "Hugging Face",
+            "safetensors",
+            "GitHub Actions"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "synecdoche",
+      "repository": "kmheckel/synecdoche",
+      "sources": [
+        {
+          "path": "README.md",
+          "kind": "readme",
+          "blob_sha": "8f7f8d98a00fc7ed00ba43d00400c1beaa03708e",
+          "url": "https://github.com/kmheckel/synecdoche/blob/main/README.md",
+          "tags": [
+            "Python",
+            "JAX",
+            "Flax"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "neuralcompression",
+      "repository": "facebookresearch/NeuralCompression",
+      "sources": [
+        {
+          "path": "README.md",
+          "kind": "readme",
+          "blob_sha": "f3001711210b7468d60e5349044cb43472de9d5c",
+          "url": "https://github.com/facebookresearch/NeuralCompression/blob/main/README.md",
+          "tags": [
+            "Python",
+            "PyTorch",
+            "JAX"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "latentcomm",
+      "repository": "edzq/LatentAgentComm",
+      "sources": [
+        {
+          "path": "README.md",
+          "kind": "readme",
+          "blob_sha": "8a43e3e97619f41b06774d8a31543c0157fb0cc6",
+          "url": "https://github.com/edzq/LatentAgentComm/blob/main/README.md",
+          "tags": []
+        }
+      ]
+    }
+  ]
+}
