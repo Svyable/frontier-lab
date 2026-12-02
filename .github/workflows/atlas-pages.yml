@@ -1,10 +1,10 @@
 name: Research Atlas
 on:
   pull_request:
-    paths: ['docs/**', 'experiments/atlas-quotient/**', 'experiments/atlas-orthogonal/**', '.github/workflows/atlas-pages.yml']
+    paths: ['docs/**', 'experiments/atlas-quotient/**', 'experiments/atlas-orthogonal/**', 'experiments/atlas-adaptive/**', '.github/workflows/atlas-pages.yml']
   push:
     branches: [main]
-    paths: ['docs/**', 'experiments/atlas-quotient/**', 'experiments/atlas-orthogonal/**', '.github/workflows/atlas-pages.yml']
+    paths: ['docs/**', 'experiments/atlas-quotient/**', 'experiments/atlas-orthogonal/**', 'experiments/atlas-adaptive/**', '.github/workflows/atlas-pages.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -24,6 +24,8 @@ jobs:
           node experiments/atlas-orthogonal/run.js > /tmp/atlas-orthogonal.json
           diff -u experiments/atlas-orthogonal/results.json /tmp/atlas-orthogonal.json
           node --test experiments/atlas-orthogonal/summary.test.js
+          node experiments/atlas-adaptive/run.js > /tmp/atlas-adaptive.json
+          node experiments/atlas-adaptive/validate.js /tmp/atlas-adaptive.json
           python3 - <<'PY'
           import json, re
           from pathlib import Path
@@ -47,6 +49,11 @@ jobs:
           assert Path('docs/index.html').is_file()
           print(f"validated {len(ids)} nodes, {len(pairs)} edges")
           PY
+      - name: Upload adaptive codec results
+        uses: actions/upload-artifact@v4
+        with:
+          name: atlas-adaptive-results
+          path: /tmp/atlas-adaptive.json
   deploy:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: validate
