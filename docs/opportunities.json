@@ -50,10 +50,16 @@
       "question": "Do shared representations plus explicit transforms reduce total storage at matched error?",
       "design": "Synthetic multi-view feature tables; train maps on anchors only; test on disjoint rows.",
       "controls": "Direct int8 per view; identity map; shuffled anchors; high-residual regime.",
-      "metrics": "All serialized bytes, held-out RMSE, cosine retrieval, full encoding/decoding cost.",
+      "metrics": "Stage 1: actual archive bytes, exact round-trip and held-out reconstruction error. Stage 2 (unexecuted): downstream retrieval and complete runtime cost.",
       "falsifier": "Reject compression if shared archive is not smaller than direct storage at comparable held-out error.",
       "resources": "CPU only; generated data; no model downloads.",
-      "artifact": "experiments/atlas-quotient/run.js"
+      "artifact": "experiments/atlas-quotient/run.js",
+      "result": {
+        "status": "synthetic-executed",
+        "runs": 125,
+        "summary": "Five seeds × five noise rates × five codecs. Zero-error mean archive: 4,212 B at 0% residual noise, 9,101.6 B at 10%, 28,790.4 B at 50%; direct baseline 16,392 B. Signed permutations only.",
+        "source": "experiments/atlas-quotient/results.json"
+      }
     },
     {
       "id": "latent-relay",
