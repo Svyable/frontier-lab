@@ -1,0 +1,74 @@
+[
+  {
+    "noise": 0,
+    "raw": 16392,
+    "bitpack": 13721.6,
+    "huffman": 12565,
+    "orthogonal": 6881.6,
+    "identity": 15339.2,
+    "shuffled": 15379.2,
+    "oracle": 4616,
+    "fitRetrieval": 100,
+    "fitWins": 5
+  },
+  {
+    "noise": 1,
+    "raw": 16392,
+    "bitpack": 13739.2,
+    "huffman": 12568.4,
+    "orthogonal": 8443.2,
+    "identity": 15344,
+    "shuffled": 15382.4,
+    "oracle": 7688,
+    "fitRetrieval": 100,
+    "fitWins": 5
+  },
+  {
+    "noise": 3,
+    "raw": 16392,
+    "bitpack": 13812.8,
+    "huffman": 12589.4,
+    "orthogonal": 10040,
+    "identity": 15348.8,
+    "shuffled": 15382.4,
+    "oracle": 9224,
+    "fitRetrieval": 100,
+    "fitWins": 5
+  },
+  {
+    "noise": 10,
+    "raw": 16392,
+    "bitpack": 14244.8,
+    "huffman": 12773.8,
+    "orthogonal": 12296,
+    "identity": 15363.2,
+    "shuffled": 15406.4,
+    "oracle": 12296,
+    "fitRetrieval": 83.9,
+    "fitWins": 5
+  },
+  {
+    "noise": 24,
+    "raw": 16392,
+    "bitpack": 14600,
+    "huffman": 13380.4,
+    "orthogonal": 13832,
+    "identity": 15486.4,
+    "shuffled": 15598.4,
+    "oracle": 13832,
+    "fitRetrieval": 3.8,
+    "fitWins": 0
+  },
+  {
+    "noise": -1,
+    "raw": 16392,
+    "bitpack": 13064,
+    "huffman": 12142.4,
+    "orthogonal": 15364.8,
+    "identity": 15366.4,
+    "shuffled": 15364.8,
+    "oracle": 15364.8,
+    "fitRetrieval": 0.4,
+    "fitWins": 0
+  }
+]
