@@ -16,3 +16,9 @@ python -m unittest -v test_tiny_transformer.py
 python tiny_transformer.py > transformer-report.json
 ```
 Separate CI workflow keeps the earlier stdlib experiment independent.
+
+## Recovery and storage extension
+
+The initial [CI run 46812975404](https://github.com/Svyable/frontier-lab/actions/runs/46812975404) failed in the smoke test before training: tensor hashing called NumPy without installing it. Three earlier tests passed; no Transformer benchmark result was produced. The fix uses canonical little-endian struct packing with explicit shape and dtype, avoiding NumPy. No test disabled to bypass the failure.
+
+The same trained FP32 fixed and adaptive hybrid checkpoints now undergo inference-only bank substitution: FP32, dense INT8, sparse top-8 and top-16 with uint8 indices/int8 values and a shared mean for omitted logits, and no bank. No gradient update is allowed; model and bank hashes checked. Sparse storage reconstructs only selected rows but still allocates dense temporary logits. For V=59, expected tensor payloads including scale where relevant are FP32 27,848 bytes, INT8 6,970 bytes, sparse top-8 2,368 bytes, sparse top-16 4,256 bytes. These are calculated storage sizes, not measured process memory or performance. Quantization error and test loss must be measured; sparse approximation can harm accuracy. This is in-memory compression, not disk-backed paging. All arms and seed results retained. The extension was declared before any Transformer training results existed.
