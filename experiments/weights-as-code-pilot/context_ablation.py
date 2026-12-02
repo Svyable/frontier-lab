@@ -82,27 +82,30 @@ def softmax(logits):
     total = sum(exps)
     return [x/total for x in exps]
 
-def predict(weights, gates, table, a, b):
+def predict(weights, gates, skip_weights, table, a, b):
     rows = table[0][b], table[1][a]
-    return softmax([weights[b][j]+gates[0]*rows[0][j]+gates[1]*rows[1][j]
+    return softmax([weights[b][j]+(skip_weights[a][j] if skip_weights is not None else 0.)+gates[0]*rows[0][j]+gates[1]*rows[1][j]
                     for j in range(V)])
 
-def fit(docs, table, seed, epochs):
+def fit(docs, table, seed, epochs, matched=False):
     weights = [[0.]*V for _ in range(V)]
     gates = [0.,0.]
+    skip_weights = [[0.]*V for _ in range(V)] if matched else None
     rng = random.Random(seed)
     data = events(docs)
     for _ in range(epochs):
         rng.shuffle(data)
         for a,b,y in data:
-            probs = predict(weights,gates,table,a,b)
+            probs = predict(weights,gates,skip_weights,table,a,b)
             errors = [p-(j==y) for j,p in enumerate(probs)]
             for j,e in enumerate(errors):
                 weights[b][j] -= .05*e
+                if skip_weights is not None:
+                    skip_weights[a][j] -= .05*e
             for k,row in enumerate((table[0][b],table[1][a])):
                 grad = sum(e*t for e,t in zip(errors,row))
                 gates[k] = min(3.,max(0.,gates[k]-.01*grad))
-    return weights,gates
+    return weights,gates,skip_weights
 
 def evaluate(model, table, docs):
     data = events(docs)
@@ -127,6 +130,8 @@ def experiment(seed):
         ("neural_train_only",train,ZERO,3,False,False),
         ("neural_same_data_same_steps",compile_docs+train,ZERO,1,False,False),
         ("neural_same_data_more_steps",compile_docs+train,ZERO,3,False,False),
+        ("neural_context_train_only",train,ZERO,3,False,False),
+        ("neural_context_same_data_same_steps",compile_docs+train,ZERO,1,False,False),
         ("last_token_only",train,(table[0],ZERO[1]),3,True,False),
         ("skip_token_only",train,(ZERO[0],table[1]),3,True,False),
         ("both_channels",train,table,3,True,False),
@@ -134,11 +139,12 @@ def experiment(seed):
         ("table_only_fixed",[],table,0,True,True),
     ):
         start = time.perf_counter()
-        model = ([[0.]*V for _ in range(V)],[1.,1.]) if fixed else fit(docs,features,seed,epochs)
+        matched = name.startswith("neural_context_")
+        model = ([[0.]*V for _ in range(V)],[1.,1.],None) if fixed else fit(docs,features,seed,epochs,matched)
         fit_seconds = time.perf_counter()-start
         arms[name] = {
-            "stored_parameter_slots": V*V+2,
-            "effective_gradient_parameters": 0 if fixed else V*V+sum(ch != z for ch,z in zip(features,ZERO)),
+            "stored_parameter_slots": V*V*(1+int(matched))+2,
+            "effective_gradient_parameters": 0 if fixed else V*V*(1+int(matched))+sum(ch != z for ch,z in zip(features,ZERO)),
             "gradient_events":len(events(docs))*epochs,
             "compile_events":len(events(compile_docs)) if compiled else 0,
             "active_table_json_bytes":sum(len(json.dumps(ch).encode()) for ch,z in zip(features,ZERO) if ch!=z),
