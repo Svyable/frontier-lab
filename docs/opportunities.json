@@ -48,17 +48,17 @@
         "value": 4
       },
       "question": "Do shared representations plus explicit transforms reduce total storage at matched error?",
-      "design": "Synthetic multi-view feature tables; train maps on anchors only; test on disjoint rows.",
-      "controls": "Direct int8 per view; identity map; shuffled anchors; high-residual regime.",
-      "metrics": "Stages 1–2 executed: actual archive bytes, exact decoding, held-out map-only reconstruction error and nearest-row retrieval. Real task accuracy and runtime remain unmeasured.",
+      "design": "Three synthetic stages executed; next stage uses immutable checkpoint pairs, family-disjoint anchors/validation/evaluation and separate compression and functional interventions.",
+      "controls": "Direct raw/bitpack/Huffman/DEFLATE/Brotli, identity/shuffled maps, heterogeneous and independent views; real stage adds native receiver and wrong-donor controls.",
+      "metrics": "Stages 1–3: actual serialized bytes, exact reconstruction, map-only retrieval, and mixed-view adaptive encoding. Real task accuracy and runtime remain unmeasured.",
       "falsifier": "Reject compression if shared archive is not smaller than direct storage at comparable held-out error.",
-      "resources": "Two synthetic stages executed. Next: pin real public checkpoint features, review model and data licenses, define held-out task families, and verify available local compute. No paid compute authorized.",
-      "artifact": "experiments/atlas-orthogonal/run.js",
+      "resources": "Three synthetic stages executed. Candidate GPT-2 and GPT-Neo 125M Hub metadata inspected; exact revisions, model/data licenses, local resource cap and held-out protocol remain gates. See real-checkpoint preflight. No paid compute authorized.",
+      "artifact": "experiments/atlas-adaptive/run.js",
       "result": {
-        "status": "synthetic-stage-2-executed",
-        "runs": 335,
-        "summary": "Signed-permutation stage: 125 archives. Dense orthogonal stage: 210 exact archives across five seeds and six regimes; fitted alignment beats the best of raw, block-bitpacked and static Huffman direct baselines in all five seeds at ±0, ±1, ±3 and ±10 noise, and zero seeds at ±24 or independent rows. Mean bytes 6,881.6 vs 12,565 (Huffman) at zero noise; 13,832 vs 13,380.4 at ±24. No model benchmark.",
-        "source": "experiments/atlas-orthogonal/results.json"
+        "status": "synthetic-stage-3-verified-ci",
+        "runs": 895,
+        "summary": "Stage 3: 560 exact archives across 40 fixtures, all roundtrips validated in CI. Adaptive archive beats strongest tested direct baseline in 30/40 fixtures (clean 4,777 vs 12,048.6 B; mixed 8,612.2 vs 11,964.4 B; high noise and independent choose direct). 895 total synthetic archive evaluations across stages. Selection is by construction, not an efficiency predictor; no neural-model results.",
+        "source": "experiments/atlas-adaptive/observed-summary.json"
       }
     },
     {

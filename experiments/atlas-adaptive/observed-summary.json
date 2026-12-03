@@ -1,0 +1,94 @@
+{
+  "evidenceClass": "synthetic",
+  "source": {
+    "run": "https://github.com/Svyable/frontier-lab/actions/runs/46819660991",
+    "job": "https://github.com/Svyable/frontier-lab/actions/runs/46819660991/job/143249926997",
+    "head": "d7ae7aff94b4f7e6d7ba50390da28a217c8cfe10",
+    "artifact": "atlas-adaptive-results",
+    "verification": "GitHub Actions validate job succeeded; ADAPTIVE_SUMMARY copied from job log. Full environment and per-run rows are in the workflow artifact; byte counts may depend on compressor version."
+  },
+  "fixtures": 40,
+  "archives": 560,
+  "summary": [
+    {
+      "regime": "clean",
+      "bestDirect": 12048.6,
+      "bestAligned": 5056.2,
+      "hybrid": 4777,
+      "adaptive": 4777,
+      "strictWins": 5,
+      "hybridWins": 5,
+      "selectedAlignedSections": 15
+    },
+    {
+      "regime": "low",
+      "bestDirect": 12052.2,
+      "bestAligned": 8055.2,
+      "hybrid": 7877.2,
+      "adaptive": 7877.2,
+      "strictWins": 5,
+      "hybridWins": 5,
+      "selectedAlignedSections": 15
+    },
+    {
+      "regime": "moderate",
+      "bestDirect": 12045.4,
+      "bestAligned": 9599,
+      "hybrid": 9334.8,
+      "adaptive": 9334.8,
+      "strictWins": 5,
+      "hybridWins": 5,
+      "selectedAlignedSections": 15
+    },
+    {
+      "regime": "medium",
+      "bestDirect": 12220,
+      "bestAligned": 12065.6,
+      "hybrid": 11916.6,
+      "adaptive": 11916.6,
+      "strictWins": 5,
+      "hybridWins": 5,
+      "selectedAlignedSections": 15
+    },
+    {
+      "regime": "high",
+      "bestDirect": 12769.8,
+      "bestAligned": 13693.4,
+      "hybrid": 12846,
+      "adaptive": 12769.8,
+      "strictWins": 0,
+      "hybridWins": 0,
+      "selectedAlignedSections": 0
+    },
+    {
+      "regime": "independent",
+      "bestDirect": 11656.2,
+      "bestAligned": 15253,
+      "hybrid": 11703.4,
+      "adaptive": 11656.2,
+      "strictWins": 0,
+      "hybridWins": 0,
+      "selectedAlignedSections": 0
+    },
+    {
+      "regime": "mixed",
+      "bestDirect": 11964.4,
+      "bestAligned": 10100.8,
+      "hybrid": 8612.2,
+      "adaptive": 8612.2,
+      "strictWins": 5,
+      "hybridWins": 5,
+      "selectedAlignedSections": 10
+    },
+    {
+      "regime": "one-related",
+      "bestDirect": 11811.2,
+      "bestAligned": 11931.4,
+      "hybrid": 9405,
+      "adaptive": 9405,
+      "strictWins": 5,
+      "hybridWins": 5,
+      "selectedAlignedSections": 5
+    }
+  ]
+}
