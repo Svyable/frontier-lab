@@ -1,0 +1,30 @@
+name: Byte router
+on:
+  push:
+    paths: ['experiments/byte-router/**', '.github/workflows/byte-router.yml']
+  pull_request:
+    paths: ['experiments/byte-router/**', '.github/workflows/byte-router.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check probabilities and replay pinned text
+        working-directory: experiments/byte-router
+        run: |
+          python -m unittest -v
+          python run.py "$RUNNER_TEMP" > /tmp/results.csv
+          diff -u results.csv /tmp/results.csv
+          python confirm.py "$RUNNER_TEMP" > /tmp/confirmation.csv
+          diff -u confirmation.csv /tmp/confirmation.csv
+          python paired.py "$RUNNER_TEMP" > /tmp/paired.csv
+          diff -u paired.csv /tmp/paired.csv

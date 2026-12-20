@@ -15,6 +15,8 @@ A source-linked map of research papers, repositories, mechanisms, evidence, lab 
 
 [Browse the Pretrain Index](https://svyable.github.io/frontier-lab/pretrain.html) · [Snapshot](docs/pretrain.json) · [Upstream](https://github.com/Sudhendra/pretrain-index). Search training techniques by symptom, scale, modality and evidence tier. Follow conflicts and dependencies before proposing an ablation.
 
+[Ranked experiment ideas](experiments/README.md) · [Four-book causal routing benchmark](experiments/byte-router/)
+
 ## North stars
 
 1. **Simple levers, large gains** — can you explain the trick in a paragraph and measure it cleanly?
