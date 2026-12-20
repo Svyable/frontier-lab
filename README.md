@@ -21,6 +21,8 @@ A source-linked map of research papers, repositories, mechanisms, evidence, lab 
 
 [Recurrent state compression](experiments/state-codec/) · Measured error limits, exact fallback, queued memory and live timing.
 
+[Lean margin certificate and CPU replay](experiments/margin-certificate/) · Exact resume for the original head and certified early exit for a bounded readout.
+
 ## North stars
 
 1. **Simple levers, large gains** — can you explain the trick in a paragraph and measure it cleanly?

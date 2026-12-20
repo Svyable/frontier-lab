@@ -15,3 +15,5 @@ Ranked by the importance of the unresolved question, availability of a credible 
 | 5 | [ANNA transfer](anna-transfer-pilot/) × effective-rank and update-norm telemetry | Log rank and update norms before generalization on paired random controls. Reject the diagnostic if it fails to predict held-out improvement. Small existing effects limit the expected payoff. |
 
 [Combined follow-up for #2 and #3](state-codec/) measures pause and resume with an error budget on the recurrent state.
+
+[Margin certificate](margin-certificate/) proves the sharp integer threshold for a bounded readout and tests exact fallback against the original classifier.
