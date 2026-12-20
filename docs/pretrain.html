@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pretrain Index · Frontier Lab</title>
+<style>
+:root{color-scheme:dark;--accent:#53dfcc;--line:#2d4056;--muted:#b1c2d7}
+*{box-sizing:border-box}
+body{margin:auto;max-width:1200px;padding:clamp(16px,4vw,48px);background:#0a1019;color:#eef5ff;font:16px/1.5 system-ui,sans-serif}
+nav,form{display:flex;flex-wrap:wrap;gap:12px}
+nav{justify-content:space-between}
+a{color:var(--accent);text-underline-offset:4px}
+h1{font-size:clamp(36px,6vw,60px);letter-spacing:-.05em;margin:.45em 0 0}
+p,small{color:var(--muted)}
+form{margin:24px 0}
+input,select,button{font:inherit;background:#142131;color:inherit;padding:11px;border:1px solid #43566b;border-radius:8px;max-width:100%;min-width:0}
+input{flex:1 1 100%}
+select{flex:1 1 170px}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #f6dc76;outline-offset:3px}
+#results{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(310px,100%),1fr))}
+article,#detail:not(:empty){padding:18px;background:#111b29;border:1px solid var(--line);border-radius:12px;overflow-wrap:anywhere}
+article a{display:block;font-weight:600;color:#eef5ff;margin:8px 0;text-decoration:none}
+article:hover{border-color:var(--accent)}
+small{display:block}
+#detail:not(:empty){border-left:4px solid var(--accent);margin-top:22px}
+h2{line-height:1.2;margin:.5em 0}
+h3{font-size:1rem;margin-bottom:4px;color:#ffca89}
+ul{margin:0;padding-left:20px}
+li{margin:5px 0}
+</style>
+</head>
+<body>
+<nav><a href="index.html">← Research Atlas</a><a href="opportunities.html">Research opportunities</a><a href="pretrain.json">Snapshot JSON</a></nav>
+<h1>Pretrain Index</h1>
+<p>Explore training techniques, their dependencies and the recipes that use them.
+Evidence tiers come from <a id="upstream" href="https://github.com/Sudhendra/pretrain-index">Sudhendra/pretrain-index</a> (CC0). Frontier Lab has not independently verified these claims.</p>
+<main>
+<section id="detail" tabindex="-1" aria-label="Selected entry"></section>
+<form role="search">
+<input type="search" id="q" aria-label="Search entries" placeholder="Search names, aliases, symptoms or goals…">
+<select id="kind" aria-label="Entry type"><option value="">All types</option></select>
+<select id="category" aria-label="Category"><option value="">All categories</option></select>
+<select id="modalities" aria-label="Modality"><option value="">All modalities</option></select>
+<select id="scale_regimes" aria-label="Scale"><option value="">All scales</option></select>
+<select id="evidence_tier" aria-label="Evidence tier"><option value="">All evidence tiers</option></select>
+<button type="reset">Reset</button>
+</form>
+<p id="count" role="status">Loading entries…</p>
+<section id="results" aria-label="Matching entries"></section>
+</main>
+<script src="pretrain.js" defer></script>
+</body></html>

@@ -18,6 +18,8 @@ jobs:
           node --check docs/atlas.js
           node --check docs/convergence.js
           node --check docs/opportunities.js
+          node --check docs/pretrain.js
+          node --test docs/pretrain.test.js
           node --test docs/overlap.test.js docs/opportunities.test.js
           node experiments/atlas-quotient/run.js > /tmp/atlas-quotient.json
           diff -u experiments/atlas-quotient/results.json /tmp/atlas-quotient.json

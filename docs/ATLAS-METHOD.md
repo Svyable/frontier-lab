@@ -37,3 +37,31 @@ The [second codec experiment](https://github.com/Svyable/frontier-lab/tree/main/
 The [adaptive codec experiment](https://github.com/Svyable/frontier-lab/tree/main/experiments/atlas-adaptive) adds actual Node DEFLATE and Brotli controls, mixed-relatedness fixtures, and per-view encoding choices with full headers, transform and residual accounting. CI executes 40 fixtures with 14 archive candidates each; selection uses actual bytes, not a prediction of unseen compression. The [completed CI run](https://github.com/Svyable/frontier-lab/actions/runs/46819660991) verified 560 exact candidate roundtrips; [observed summary](https://github.com/Svyable/frontier-lab/blob/main/experiments/atlas-adaptive/observed-summary.json) preserves provenance. Strict improvement in 30/40 fixtures; adaptive selection falls back to direct storage in high-noise and independent regimes. No real-model performance claim. The next gate remains pinned real checkpoint features and held-out functional tasks.
 
 The [real-checkpoint preflight](https://github.com/Svyable/frontier-lab/blob/main/experiments/atlas-adaptive/REAL-CHECKPOINT-PREFLIGHT.md) defines source, data, alignment, storage and functional gates before any pretrained-model evaluation. GPT-2 and GPT-Neo are candidates only; checkpoint revision pins and execution remain outstanding.
+
+## Pretrain Index
+
+The [explorer](pretrain.html) uses selected CC0 front matter from
+[Sudhendra/pretrain-index](https://github.com/Sudhendra/pretrain-index/tree/eba0034d774ee3c9dbd188e24c0a42f762975a8e).
+Every entry links to its original Markdown at the recorded commit. The snapshot excludes
+article bodies, reported measurements and executable upstream code. No external API is required.
+
+Search by alias or symptom (try `loss spike`), then narrow by scale or modality.
+Evidence filters apply to techniques only. T1 through T5 reflect upstream judgments.
+Check the original cited ablation, assumptions, conflicts and scale before using a technique.
+Record the pinned URL, control, metric and failure criterion in the idea or experiment.
+Atlas links via the optional `pretrain` field are editorial comparisons. For example,
+canonical BPE masking and undertrained-token suppression use different rejection rules.
+The links imply neither adoption nor replication.
+
+To refresh, use Python 3 and PyYAML (tested with 6.0.3) in a development environment.
+From the repository root, run the following with the reviewed revision checked out.
+
+```sh
+git clone https://github.com/Sudhendra/pretrain-index.git ../pretrain-index
+git -C ../pretrain-index checkout --detach eba0034d774ee3c9dbd188e24c0a42f762975a8e
+python3 tools/pretrain.py ../pretrain-index
+node --test docs/pretrain.test.js
+```
+
+For a new revision, review the license and metadata diff, repair changed IDs,
+and update both pins here and the expected counts in the test after review.

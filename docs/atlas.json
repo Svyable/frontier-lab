@@ -110,6 +110,7 @@
     },
     {
       "id": "wtable",
+      "pretrain": "engram-and-hashed-ngram-memory",
       "label": "Weights as Code / wtable-lm",
       "cluster": "symbolic",
       "type": "repo",
@@ -175,6 +176,7 @@
     },
     {
       "id": "golf",
+      "pretrain": "bpb-and-scaling-ladder-evals",
       "label": "Parameter Golf",
       "cluster": "compression",
       "type": "repo",
@@ -191,6 +193,7 @@
     },
     {
       "id": "rebasin",
+      "pretrain": "pretraining-checkpoint-merging-and-lmc",
       "label": "Git Re-Basin",
       "cluster": "compression",
       "type": "repo",
@@ -206,6 +209,7 @@
     },
     {
       "id": "mergekit",
+      "pretrain": "pretraining-checkpoint-merging-and-lmc",
       "label": "mergekit",
       "cluster": "compression",
       "type": "repo",
@@ -266,6 +270,7 @@
     },
     {
       "id": "mlxloop",
+      "pretrain": "looped-latent-depth-transformers",
       "label": "MLX loop training",
       "cluster": "architecture",
       "type": "lab",
@@ -297,6 +302,7 @@
     },
     {
       "id": "amx",
+      "pretrain": "fine-grained-and-shared-experts-moe",
       "label": "AMX reasoning",
       "cluster": "architecture",
       "type": "model",
@@ -421,6 +427,7 @@
     },
     {
       "id": "mask",
+      "pretrain": "canonical-bpe-logit-masking",
       "label": "Undertrained token mask",
       "cluster": "evaluation",
       "type": "lab",
