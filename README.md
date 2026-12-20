@@ -23,6 +23,8 @@ A source-linked map of research papers, repositories, mechanisms, evidence, lab 
 
 [Lean margin certificate and CPU replay](experiments/margin-certificate/) · Exact resume for the original head and certified early exit for a bounded readout.
 
+[Original transformer certificate](experiments/original-certificate/) · Last-query error bounds, Lean proof and CPU controls.
+
 ## North stars
 
 1. **Simple levers, large gains** — can you explain the trick in a paragraph and measure it cleanly?

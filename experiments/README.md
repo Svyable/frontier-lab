@@ -17,3 +17,5 @@ Ranked by the importance of the unresolved question, availability of a credible 
 [Combined follow-up for #2 and #3](state-codec/) measures pause and resume with an error budget on the recurrent state.
 
 [Margin certificate](margin-certificate/) proves the sharp integer threshold for a bounded readout and tests exact fallback against the original classifier.
+
+[Original transformer](original-certificate/) tests input-dependent contraction on the unmodified readout with measured fallback costs.
