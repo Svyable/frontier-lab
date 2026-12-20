@@ -17,6 +17,8 @@ A source-linked map of research papers, repositories, mechanisms, evidence, lab 
 
 [Ranked experiment ideas](experiments/README.md) · [Four-book causal routing benchmark](experiments/byte-router/)
 
+[Recursive early exit and checkpoint compression](experiments/loop-archive/) · CPU results, control runs and replay instructions.
+
 ## North stars
 
 1. **Simple levers, large gains** — can you explain the trick in a paragraph and measure it cleanly?
