@@ -13,3 +13,5 @@ Ranked by the importance of the unresolved question, availability of a credible 
 | 3 | [Adaptive archive](atlas-adaptive/) × BPB and scaling-ladder evaluation | [Executed on trained checkpoint histories](loop-archive/). INT8 deltas saved 22–27% across widths and 0% across independent seeds.
 | 4 | [Token mask](undertrained-token-mask/) × canonical BPE masking | Cross rare-token suppression with canonical continuation masking in four arms. Measure valid-target suppression and held-out BPB. Requires a verified tokenizer and checkpoint. |
 | 5 | [ANNA transfer](anna-transfer-pilot/) × effective-rank and update-norm telemetry | Log rank and update norms before generalization on paired random controls. Reject the diagnostic if it fails to predict held-out improvement. Small existing effects limit the expected payoff. |
+
+[Combined follow-up for #2 and #3](state-codec/) measures pause and resume with an error budget on the recurrent state.

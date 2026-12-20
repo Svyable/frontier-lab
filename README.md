@@ -19,6 +19,8 @@ A source-linked map of research papers, repositories, mechanisms, evidence, lab 
 
 [Recursive early exit and checkpoint compression](experiments/loop-archive/) · CPU results, control runs and replay instructions.
 
+[Recurrent state compression](experiments/state-codec/) · Measured error limits, exact fallback, queued memory and live timing.
+
 ## North stars
 
 1. **Simple levers, large gains** — can you explain the trick in a paragraph and measure it cleanly?

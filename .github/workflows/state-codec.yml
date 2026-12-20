@@ -1,0 +1,47 @@
+name: Recurrent state codec
+on:
+  push:
+    paths: ['experiments/state-codec/**', 'experiments/loop-archive/model.py', 'experiments/loop-archive/halt.py', 'experiments/byte-router/run.py', 'experiments/byte-router/books.tsv', '.github/workflows/state-codec.yml']
+  pull_request:
+    paths: ['experiments/state-codec/**', 'experiments/loop-archive/model.py', 'experiments/loop-archive/halt.py', 'experiments/byte-router/run.py', 'experiments/byte-router/books.tsv', '.github/workflows/state-codec.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    defaults:
+      run:
+        working-directory: experiments/state-codec
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install CPU dependencies
+        run: |
+          python -m pip install numpy==2.3.5
+          python -m pip install torch==2.8.0+cpu --index-url https://download.pytorch.org/whl/cpu
+      - name: Verify bitwise fallback, budgets and matched work
+        run: |
+          python -m unittest -v
+          python report.py
+      - name: Rebuild three width-48 checkpoints
+        run: python ../loop-archive/model.py "$RUNNER_TEMP" "$RUNNER_TEMP/models" 48
+      - name: Measure timing, resident memory and accuracy
+        run: |
+          python bench.py "$RUNNER_TEMP" "$RUNNER_TEMP/models" > measurements.jsonl
+          python report.py > summary.txt
+          cat summary.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: recurrent-states-${{ github.sha }}
+          path: |
+            experiments/state-codec/measurements.jsonl
+            experiments/state-codec/summary.txt
