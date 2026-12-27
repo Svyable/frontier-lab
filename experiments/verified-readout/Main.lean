@@ -5,6 +5,7 @@ structure Input where
   scores : Array Int
   k : Nat
   depth : Nat
+  costs? : Option (List Nat)
   deriving FromJson
 
 def main : IO UInt32 := do
@@ -17,6 +18,12 @@ def main : IO UInt32 := do
     let a := (List.finRange scores.size).foldl
       (fun best i => if s best < s i then i else best) ⟨0,h⟩
     let r := if q.depth == 4 then 3*q.k else q.k
+    if let some costs := q.costs? then
+      let [fee, step, left, right] := costs | return 2
+      let frame : Readout.Frame scores.size := ⟨s,r,a⟩
+      let (cost,exitNow) := Readout.quote (.node frame fee step (.finish left) (.finish right))
+      IO.println s!"{cost} {if exitNow then toString a.val else "continue"}"
+      return 0
     IO.println (if Readout.stop s r a then toString a.val else "continue")
     return 0
   else return 2

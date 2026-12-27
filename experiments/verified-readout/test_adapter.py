@@ -26,3 +26,9 @@ assert first_certified([(4,[0,0]), (6,[0,2])],1) is None
 try: first_certified([(4,[0,0]),(6,[1])],1)
 except ValueError: pass
 else: raise AssertionError('changed label space')
+
+from adapter import cost_decision
+assert cost_decision([6,0],1,4,8,2,1,5)==(7,None)
+assert cost_decision([6,0],1,4,7,2,1,5)==(7,0)
+assert cost_decision([0,6],1,4,0,2,1,5)==(7,None)
+assert cost_decision([0,7],1,4,4,2,5,1)==(4,1)

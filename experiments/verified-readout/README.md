@@ -23,3 +23,14 @@ candidate. Readout.adaptive proves its prediction for any final vector contained
 in all observed boxes, even for an adaptively chosen path. Readout.persist gives
 the stronger persistence property for nested boxes. The model must justify its
 residual bounds. The adapter cannot infer them from the observed scores alone.
+
+## Cost-aware exit
+
+cost_decision(scores,k,depth,exit_fee,advance,left,right) returns worst cost
+and an immediate label or None. The two continuation inputs are remaining
+worst costs after advancing, in the same nonnegative integer units as the fees.
+Readout.quote solves arbitrary finite binary observation trees by backward
+induction. A certified exit wins on equal cost. The objective minimizes worst
+cost over policies using the specified candidate and full-box safety test at
+each checkpoint. It assumes either continuation is possible and leaves have an
+exact fallback. A model exploiting correlations or tighter bounds may do better.
