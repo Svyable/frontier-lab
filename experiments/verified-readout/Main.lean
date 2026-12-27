@@ -1,0 +1,22 @@
+import Readout
+import Lean.Data.Json
+open Lean
+structure Input where
+  scores : Array Int
+  k : Nat
+  depth : Nat
+  deriving FromJson
+
+def main : IO UInt32 := do
+  let data ← (← IO.getStdin).getLine
+  let .ok (q : Input) := Json.parse data >>= fromJson? | return 2
+  if q.depth != 4 && q.depth != 6 then return 2
+  let scores := q.scores
+  if h : 0 < scores.size then
+    let s := fun i : Fin scores.size => scores[i]
+    let a := (List.finRange scores.size).foldl
+      (fun best i => if s best < s i then i else best) ⟨0,h⟩
+    let r := if q.depth == 4 then 3*q.k else q.k
+    IO.println (if Readout.stop s r a then toString a.val else "continue")
+    return 0
+  else return 2

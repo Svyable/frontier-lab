@@ -1,0 +1,50 @@
+name: Verify readout certificates
+on:
+  push:
+    branches: ['lean/readout-certificates']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Svyable/matheconlib
+          ref: a7859fda57e8f982a4589a0a8a021ff80fe0e256
+          path: .ci-mel
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: .ci-mel
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: false
+      - name: Compile the pinned economic interface
+        working-directory: .ci-mel
+        run: |
+          lake exe cache get Mathlib.Data.Finset.Card Mathlib.Data.Fintype.EquivFin Mathlib.Order.Antisymmetrization Mathlib.Order.Filter.Extr Mathlib.Order.Preorder.Finite
+          lake build MathEconLib.Choice.Maximizers
+      - name: Check adapters and replay proofs
+        working-directory: .ci-mel
+        run: |
+          set -euo pipefail
+          export dest="$GITHUB_WORKSPACE/experiments/verified-readout"
+          cp MathEconLibExamples/Choice/IntervalAward.lean "$dest/"
+          lake env bash -c '
+            set -euo pipefail
+            ulimit -s 65536
+            export LEAN_PATH="$dest:$LEAN_PATH"
+            lean -DwarningAsError=true -R "$dest" -o "$dest/IntervalAward.olean" "$dest/IntervalAward.lean"
+            lean -DwarningAsError=true -R "$dest" -o "$dest/Readout.olean" "$dest/Readout.lean"
+            leanchecker --verbose IntervalAward
+            leanchecker --verbose Readout
+            cd "$dest"
+            python3 test_adapter.py
+          '
