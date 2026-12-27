@@ -13,3 +13,16 @@ for bad in [[], [1.5], [False]]:
     try: certified_label(bad,1,4)
     except ValueError: pass
     else: raise AssertionError('invalid scores')
+
+from adapter import first_certified
+
+def lazy():
+    yield 4, [6,0]
+    raise AssertionError('read beyond exit')
+
+assert first_certified(lazy(),1) == (4,0)
+assert first_certified([(4,[0,6]), (6,[0,4])],1) == (6,1)
+assert first_certified([(4,[0,0]), (6,[0,2])],1) is None
+try: first_certified([(4,[0,0]),(6,[1])],1)
+except ValueError: pass
+else: raise AssertionError('changed label space')

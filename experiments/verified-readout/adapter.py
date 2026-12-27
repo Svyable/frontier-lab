@@ -15,3 +15,19 @@ def certified_label(scores, k, depth):
                        input=data+'\n', text=True, capture_output=True, check=True)
     answer = p.stdout.strip()
     return None if answer == 'continue' else int(answer)
+
+
+def first_certified(checkpoints, k):
+    """Consume (depth, scores) lazily. Return (depth, label) or None."""
+    last = 0
+    width = None
+    for depth, scores in checkpoints:
+        if type(depth) is not int or depth <= last:
+            raise ValueError("expected increasing depths")
+        if width is not None and len(scores) != width:
+            raise ValueError("label count changed")
+        label = certified_label(scores, k, depth)
+        if label is not None:
+            return depth, label
+        last, width = depth, len(scores)
+    return None

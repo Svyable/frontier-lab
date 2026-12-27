@@ -14,3 +14,12 @@ and sufficient test over the full integer box. The lowest label index wins a tie
 If the final scores lie inside that box, the returned label is guaranteed. Only the clipped
 readout supplies the assumed bounds. The result does not apply to arbitrary FP32 suffixes.
 The tests enumerate completions of small rows including both directions of a boundary tie.
+
+## Adaptive checkpoints
+
+first_certified consumes an increasing stream of (depth, scores) pairs, stopping
+without evaluating later layers. Readout.earliest characterizes the first passing
+candidate. Readout.adaptive proves its prediction for any final vector contained
+in all observed boxes, even for an adaptively chosen path. Readout.persist gives
+the stronger persistence property for nested boxes. The model must justify its
+residual bounds. The adapter cannot infer them from the observed scores alone.
