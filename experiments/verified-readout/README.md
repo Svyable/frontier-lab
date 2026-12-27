@@ -44,3 +44,14 @@ policies. Divide by the positive total leaf mass once at the root. Weights encod
 joint scenario probabilities and need no branch independence. Even zero-mass
 branches require valid actions. The guarantee depends on the supplied law.
 Scenarios.le_worst compares the optimum with the original minimax bound.
+
+## Robust stopping
+
+robust_decision accepts costs followed by lo, hi, d for an uncertain left
+probability k/d with lo ≤ k ≤ hi and d positive. It returns the optimal
+worst expected cost, an optional immediate label and an attaining probability
+for continuation. Robust.endpoint proves the maximizing endpoint on this grid.
+Robust.solve uses exact integer numerators with positive denominators on arbitrary
+binary trees. Each node may choose its own probability independently of the
+other nodes (rectangular uncertainty). Shared unknown parameters across nodes
+can give a different optimum. Scores must still satisfy their residual boxes.

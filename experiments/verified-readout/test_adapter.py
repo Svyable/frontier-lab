@@ -42,3 +42,11 @@ assert expected_decision([0,6],1,4,0,1,0,10,0,1)==(11,None)
 try: expected_decision([0,6],1,4,0,1,0,10,0,0)
 except ValueError: pass
 else: raise AssertionError("empty law")
+
+from adapter import robust_decision
+assert robust_decision([6,0],1,4,4,1,0,10,5,9,10)==(4,0,Fraction(1,2))
+assert robust_decision([6,0],1,4,4,1,0,10,8,9,10)==(3,None,Fraction(4,5))
+assert robust_decision([0,6],1,4,0,1,10,0,2,3,4)==(Fraction(17,2),None,Fraction(3,4))
+try: robust_decision([6,0],1,4,0,0,0,0,1,0,1)
+except ValueError: pass
+else: raise AssertionError("reversed band")

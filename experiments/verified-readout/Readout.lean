@@ -213,3 +213,100 @@ theorem le_worst (t : Scenarios n) : t.expected.1 ≤ t.mass * (quote t.forget).
 
 end Scenarios
 end Readout
+
+namespace Readout.Robust
+
+/-- At this observation the left probability can be k/d for lo ≤ k ≤ hi. -/
+structure Band where
+  lo : Nat
+  hi : Nat
+  d : Nat
+  ordered : lo ≤ hi
+  bounded : hi ≤ d
+  positive : 0 < d
+
+def mix (b : Band) (k a c : Nat) := k*a + (b.d-k)*c
+def adversary (b : Band) (a c : Nat) := if c ≤ a then b.hi else b.lo
+def risk (b : Band) (a c : Nat) := mix b (adversary b a c) a c
+
+theorem endpoint (b : Band) (a c : Nat) :
+    b.lo ≤ adversary b a c ∧ adversary b a c ≤ b.hi ∧
+    ∀ k, b.lo ≤ k → k ≤ b.hi → mix b k a c ≤ risk b a c := by
+  have h := b.ordered
+  have u := b.bounded
+  refine ⟨by unfold adversary; split <;> omega, by unfold adversary; split <;> omega, ?_⟩
+  intro k hk hu
+  unfold risk adversary mix
+  split
+  next le =>
+    have step := Nat.mul_le_mul_left (b.hi-k) le
+    rw [show b.d-k = (b.d-b.hi)+(b.hi-k) by omega, Nat.add_mul]
+    have eq := Nat.add_mul k (b.hi-k) a
+    rw [show k+(b.hi-k) = b.hi by omega] at eq
+    omega
+  next gt =>
+    have step := Nat.mul_le_mul_left (k-b.lo) (show a ≤ c by omega)
+    rw [show b.d-b.lo = (b.d-k)+(k-b.lo) by omega, Nat.add_mul]
+    have eq := Nat.add_mul b.lo (k-b.lo) a
+    rw [show b.lo+(k-b.lo) = k by omega] at eq
+    omega
+
+theorem risk_mono (b : Band) {a c x y : Nat} (ha : a ≤ x) (hc : c ≤ y) :
+    risk b a c ≤ risk b x y := by
+  obtain ⟨l,u,_⟩ := endpoint b a c
+  exact Nat.le_trans (Nat.add_le_add (Nat.mul_le_mul_left _ ha)
+    (Nat.mul_le_mul_left _ hc)) ((endpoint b x y).2.2 _ l u)
+
+/-- Separate bands at each node model rectangular uncertainty. -/
+inductive Experiment (n : Nat) where
+  | leaf (cost : Nat)
+  | node (x : Frame n) (band : Band) (fee step : Nat) (l r : Experiment n)
+
+variable {n : Nat}
+
+def scale : Experiment n → Nat
+  | .leaf _ => 1
+  | .node _ b _ _ l r => b.d * scale l * scale r
+
+theorem scale_pos (t : Experiment n) : 0 < scale t := by
+  induction t with
+  | leaf => exact Nat.zero_lt_one
+  | node _ b _ _ _ _ hl hr => exact Nat.mul_pos (Nat.mul_pos b.positive hl) hr
+
+/-- Cost numerator for a policy, with a fresh worst-case choice at every node. -/
+inductive Cost : Experiment n → Nat → Prop
+  | leaf (c) : Cost (.leaf c) c
+  | exitNow {x : Frame n} {b f s l r} : ready x = true →
+      Cost (.node x b f s l r) (scale (.node x b f s l r) * f)
+  | wait {x : Frame n} {b f s l r a c} : Cost l a → Cost r c →
+      Cost (.node x b f s l r) (scale (.node x b f s l r)*s +
+        risk b (a * scale r) (c * scale l))
+
+def solve : Experiment n → Nat × Bool
+  | .leaf c => (c,false)
+  | .node x b f s l r =>
+    let m := scale (.node x b f s l r)
+    let later := m*s + risk b ((solve l).1 * scale r) ((solve r).1 * scale l)
+    if ready x && decide (m*f ≤ later) then (m*f,true) else (later,false)
+
+theorem attained (t : Experiment n) : Cost t (solve t).1 := by
+  induction t with
+  | leaf c => exact .leaf c
+  | node x b f s l r hl hr =>
+    rw [solve]
+    split
+    next h => exact .exitNow ((Bool.and_eq_true _ _).mp h).1
+    next => exact .wait hl hr
+
+theorem optimal {t : Experiment n} {v} (h : Cost t v) : (solve t).1 ≤ v := by
+  induction h with
+  | leaf => exact Nat.le_refl _
+  | exitNow hx =>
+    simp only [solve,hx,Bool.true_and,decide_eq_true_eq]
+    split <;> dsimp only <;> omega
+  | @wait x b f s l r a c _ _ hl hr =>
+    have := risk_mono b (Nat.mul_le_mul_right (scale r) hl) (Nat.mul_le_mul_right (scale l) hr)
+    simp only [solve,Bool.and_eq_true,decide_eq_true_eq]
+    split <;> dsimp only <;> omega
+
+end Readout.Robust

@@ -54,3 +54,14 @@ def expected_decision(scores,k,depth,exit_fee,advance,left,right,left_mass,right
         raise ValueError("nonnegative integral costs and positive total mass required")
     num,den,action = _query(scores,k,depth,costs).split()
     return Fraction(int(num),int(den)), None if action=='continue' else int(action)
+
+
+def robust_decision(scores,k,depth,exit_fee,advance,left,right,lo,hi,d):
+    """Return optimal cost, immediate label and worst left probability if continuing."""
+    from fractions import Fraction
+    costs=[exit_fee,advance,left,right,lo,hi,d]
+    if any(type(x) is not int or x<0 for x in costs) or not (0<d and lo<=hi<=d):
+        raise ValueError("invalid costs or probability interval")
+    num,den,worst,action = _query(scores,k,depth,costs).split()
+    return (Fraction(int(num),int(den)),None if action=='continue' else int(action),
+            Fraction(int(worst),int(den)))
