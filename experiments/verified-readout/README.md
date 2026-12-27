@@ -34,3 +34,13 @@ induction. A certified exit wins on equal cost. The objective minimizes worst
 cost over policies using the specified candidate and full-box safety test at
 each checkpoint. It assumes either continuation is possible and leaves have an
 exact fallback. A model exploiting correlations or tighter bounds may do better.
+
+## Expected computation cost
+
+expected_decision extends cost_decision with two nonnegative integer masses.
+It returns an exact Fraction and an optional immediate label. For a deeper tree,
+Scenarios.expected minimizes the weighted sum of costs over certified adaptive
+policies. Divide by the positive total leaf mass once at the root. Weights encode
+joint scenario probabilities and need no branch independence. Even zero-mass
+branches require valid actions. The guarantee depends on the supplied law.
+Scenarios.le_worst compares the optimum with the original minimax bound.

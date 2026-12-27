@@ -19,8 +19,14 @@ def main : IO UInt32 := do
       (fun best i => if s best < s i then i else best) ⟨0,h⟩
     let r := if q.depth == 4 then 3*q.k else q.k
     if let some costs := q.costs? then
-      let [fee, step, left, right] := costs | return 2
       let frame : Readout.Frame scores.size := ⟨s,r,a⟩
+      if let [fee, step, left, right, a, b] := costs then
+        if a+b == 0 then return 2
+        let t := Readout.Scenarios.test frame fee step (.leaf a left) (.leaf b right)
+        let (num, exitNow) := t.expected
+        IO.println s!"{num} {t.mass} {if exitNow then toString frame.candidate.val else "continue"}"
+        return 0
+      let [fee, step, left, right] := costs | return 2
       let (cost,exitNow) := Readout.quote (.node frame fee step (.finish left) (.finish right))
       IO.println s!"{cost} {if exitNow then toString a.val else "continue"}"
       return 0

@@ -44,3 +44,13 @@ def first_certified(checkpoints, k):
             return depth, label
         last, width = depth, len(scores)
     return None
+
+
+def expected_decision(scores,k,depth,exit_fee,advance,left,right,left_mass,right_mass):
+    """Exact minimum mean cost and optional label, using integer scenario weights."""
+    from fractions import Fraction
+    costs = [exit_fee,advance,left,right,left_mass,right_mass]
+    if any(type(x) is not int or x<0 for x in costs) or left_mass+right_mass==0:
+        raise ValueError("nonnegative integral costs and positive total mass required")
+    num,den,action = _query(scores,k,depth,costs).split()
+    return Fraction(int(num),int(den)), None if action=='continue' else int(action)

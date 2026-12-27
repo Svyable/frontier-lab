@@ -32,3 +32,13 @@ assert cost_decision([6,0],1,4,8,2,1,5)==(7,None)
 assert cost_decision([6,0],1,4,7,2,1,5)==(7,0)
 assert cost_decision([0,6],1,4,0,2,1,5)==(7,None)
 assert cost_decision([0,7],1,4,4,2,5,1)==(4,1)
+
+from adapter import expected_decision
+from fractions import Fraction
+assert cost_decision([6,0],1,4,4,1,0,10)==(4,0)
+assert expected_decision([6,0],1,4,4,1,0,10,8,1)==(Fraction(19,9),None)
+assert expected_decision([6,0],1,4,4,1,0,10,7,3)==(4,0)
+assert expected_decision([0,6],1,4,0,1,0,10,0,1)==(11,None)
+try: expected_decision([0,6],1,4,0,1,0,10,0,0)
+except ValueError: pass
+else: raise AssertionError("empty law")

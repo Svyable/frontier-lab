@@ -132,3 +132,84 @@ theorem exit_iff (x : Frame n) (fee step : Nat) (l r : Tree n) :
   split <;> simp_all
 
 end Readout
+
+namespace Readout
+
+/-- Integer masses on terminal scenarios encode a finite rational probability law.
+All costs below are numerators relative to the same total mass. -/
+inductive Scenarios (n : Nat) where
+  | leaf (weight cost : Nat)
+  | test (x : Frame n) (fee step : Nat) (left right : Scenarios n)
+
+namespace Scenarios
+variable {n : Nat}
+
+def mass : Scenarios n → Nat
+  | .leaf w _ => w
+  | .test _ _ _ l r => l.mass + r.mass
+
+def forget : Scenarios n → Tree n
+  | .leaf _ c => .finish c
+  | .test x f s l r => .node x f s l.forget r.forget
+
+/-- An admissible policy pays at the current node before observing the next branch. -/
+inductive Total : Scenarios n → Nat → Prop
+  | leaf (w c) : Total (.leaf w c) (w*c)
+  | exitNow {x : Frame n} {f s l r} : ready x = true →
+      Total (.test x f s l r) ((l.mass + r.mass)*f)
+  | wait {x : Frame n} {f s l r a b} : Total l a → Total r b →
+      Total (.test x f s l r) ((l.mass + r.mass)*s + a + b)
+
+def expected : Scenarios n → Nat × Bool
+  | .leaf w c => (w*c,false)
+  | .test x f s l r =>
+    let m := l.mass + r.mass
+    let later := m*s + l.expected.1 + r.expected.1
+    if ready x && decide (m*f ≤ later) then (m*f,true) else (later,false)
+
+theorem realized (t : Scenarios n) : Total t t.expected.1 := by
+  induction t with
+  | leaf w c => exact .leaf w c
+  | test x f s l r hl hr =>
+    rw [expected]
+    split
+    next h => exact .exitNow ((Bool.and_eq_true _ _).mp h).1
+    next => exact .wait hl hr
+
+theorem minimum {t : Scenarios n} {a} (h : Total t a) : t.expected.1 ≤ a := by
+  induction h with
+  | leaf => exact Nat.le_refl _
+  | exitNow hx =>
+    simp only [expected, hx, Bool.true_and, decide_eq_true_eq]
+    split <;> dsimp only <;> omega
+  | wait _ _ hl hr =>
+    simp only [expected, Bool.and_eq_true, decide_eq_true_eq]
+    split <;> dsimp only <;> omega
+
+theorem exit_threshold (x : Frame n) (f s : Nat) (l r : Scenarios n) :
+    (test x f s l r).expected.2 = true ↔ ready x = true ∧
+      (l.mass + r.mass)*f ≤ (l.mass + r.mass)*s + l.expected.1 + r.expected.1 := by
+  simp only [expected, Bool.and_eq_true, decide_eq_true_eq]
+  split <;> simp_all
+
+/-- The optimal expected cost is bounded by the original minimax quote. -/
+theorem le_worst (t : Scenarios n) : t.expected.1 ≤ t.mass * (quote t.forget).1 := by
+  induction t with
+  | leaf => exact Nat.le_refl _
+  | test x f s l r hl hr =>
+    rw [forget, quote]
+    split
+    next h => exact minimum (.exitNow ((Bool.and_eq_true _ _).mp h).1)
+    next =>
+      let m := max (quote l.forget).1 (quote r.forget).1
+      have a : l.expected.1 ≤ l.mass * m := Nat.le_trans hl
+        (Nat.mul_le_mul_left _ (Nat.le_max_left _ _))
+      have b : r.expected.1 ≤ r.mass * m := Nat.le_trans hr
+        (Nat.mul_le_mul_left _ (Nat.le_max_right _ _))
+      refine Nat.le_trans (minimum (.wait (realized l) (realized r))) ?_
+      change _ ≤ (l.mass + r.mass) * (s + m)
+      rw [Nat.mul_add, Nat.add_mul _ _ m]
+      omega
+
+end Scenarios
+end Readout
