@@ -6,6 +6,7 @@ structure Input where
   k : Nat
   depth : Nat
   costs? : Option (List Nat)
+  scenarios? : Option (List (Nat × Nat))
   deriving FromJson
 
 def main : IO UInt32 := do
@@ -20,6 +21,17 @@ def main : IO UInt32 := do
     let r := if q.depth == 4 then 3*q.k else q.k
     if let some costs := q.costs? then
       let frame : Readout.Frame scores.size := ⟨s,r,a⟩
+      if let some rows := q.scenarios? then
+        let [fee] := costs | return 2
+        if rows.isEmpty then return 2
+        let actual := Readout.Coupled.joint rows
+        let approxCost := Readout.Coupled.box rows
+        let safe := Readout.ready frame
+        let pay := Readout.Coupled.paid safe fee
+        let loss := pay approxCost actual - pay actual actual
+        let action := if safe && fee ≤ actual then toString a.val else "continue"
+        IO.println s!"{actual} {approxCost} {loss} {action}"
+        return 0
       if let [fee, step, left, right, lo, hi, d] := costs then
         if hl : lo ≤ hi then
           if hu : hi ≤ d then

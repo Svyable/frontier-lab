@@ -3,14 +3,14 @@ import json
 from pathlib import Path
 import subprocess
 
-def _query(scores, k, depth, costs=None):
+def _query(scores, k, depth, costs=None, scenarios=None):
     if hasattr(scores, "tolist"):
         scores = scores.tolist()
     if not isinstance(scores, (list,tuple)) or not scores or any(type(x) is not int for x in scores):
         raise ValueError("expected one nonempty integer row")
     if type(k) is not int or k < 0 or type(depth) is not int or depth not in (4,6):
         raise ValueError("invalid cap or checkpoint")
-    data = json.dumps(dict(scores=scores,k=k,depth=depth,costs=costs))
+    data = json.dumps(dict(scores=scores,k=k,depth=depth,costs=costs,scenarios=scenarios))
     p = subprocess.run(['lean','--run','Main.lean'], cwd=Path(__file__).parent,
                        input=data+'\n', text=True, capture_output=True, check=True)
     return p.stdout.strip()
@@ -65,3 +65,15 @@ def robust_decision(scores,k,depth,exit_fee,advance,left,right,lo,hi,d):
     num,den,worst,action = _query(scores,k,depth,costs).split()
     return (Fraction(int(num),int(den)),None if action=='continue' else int(action),
             Fraction(int(worst),int(den)))
+
+
+def coupled_decision(scores,k,depth,fee,scenarios):
+    """Compare a shared scenario index with independently chosen branch costs."""
+    rows=list(scenarios)
+    if type(fee) is not int or fee<0 or not rows:
+        raise ValueError("nonnegative fee and nonempty scenario set required")
+    for row in rows:
+        if len(row)!=2 or any(type(v) is not int or v<0 for v in row):
+            raise ValueError("expected two nonnegative contributions per scenario")
+    joint,box,loss,label=_query(scores,k,depth,[fee],rows).split()
+    return int(joint),int(box),int(loss),None if label=='continue' else int(label)

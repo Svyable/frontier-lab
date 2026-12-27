@@ -55,3 +55,14 @@ Robust.solve uses exact integer numerators with positive denominators on arbitra
 binary trees. Each node may choose its own probability independently of the
 other nodes (rectangular uncertainty). Shared unknown parameters across nodes
 can give a different optimum. Scores must still satisfy their residual boxes.
+
+## Correlated continuation costs
+
+coupled_decision takes a nonempty list of pairs. Each pair represents two
+already weighted cost contributions under the same latent scenario, in the
+same integer units as the exit fee. It returns the largest actual sum, the
+sum of separate maxima, the regret from acting on separate maxima and the
+optimal immediate label (None to continue). The two values agree exactly
+when a row attains both maxima. Ties favor a certified exit. This compares
+one checkpoint with a fixed continuation policy. It does not optimize a
+full partially observed policy over correlated future signals.

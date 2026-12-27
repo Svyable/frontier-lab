@@ -310,3 +310,96 @@ theorem optimal {t : Experiment n} {v} (h : Cost t v) : (solve t).1 ≤ v := by
     split <;> dsimp only <;> omega
 
 end Readout.Robust
+
+namespace Readout.Coupled
+
+/-- Two weighted continuation costs from the same latent scenario. -/
+abbrev Scenario := Nat × Nat
+
+def top (f : Scenario → Nat) : List Scenario → Nat
+  | [] => 0
+  | x::xs => max (f x) (top f xs)
+
+def joint := top (fun x => x.1 + x.2)
+def box (xs : List Scenario) := top Prod.fst xs + top Prod.snd xs
+
+theorem top_least (f : Scenario → Nat) (xs : List Scenario) (v : Nat) :
+    top f xs ≤ v ↔ ∀ x ∈ xs, f x ≤ v := by
+  induction xs with
+  | nil => simp [top]
+  | cons x xs ih => rw [top,max_le_iff,ih,List.forall_mem_cons]
+
+theorem maximizer (f : Scenario → Nat) (xs : List Scenario) (ne : xs ≠ []) :
+    ∃ x ∈ xs, f x = top f xs := by
+  induction xs with
+  | nil => contradiction
+  | cons x xs ih =>
+    rw [top]
+    by_cases h : top f xs ≤ f x
+    · exact ⟨x,List.mem_cons_self,(max_eq_left h).symm⟩
+    · have hn : xs ≠ [] := by intro he; subst xs; simp [top] at h
+      obtain ⟨y,hy,e⟩ := ih hn
+      exact ⟨y,List.mem_cons_of_mem _ hy,by rw [max_eq_right (by omega),e]⟩
+
+theorem bounded (xs : List Scenario) (x : Scenario) (h : x ∈ xs) :
+    x.1 ≤ top Prod.fst xs ∧ x.2 ≤ top Prod.snd xs :=
+  ⟨(top_least _ _ _).mp le_rfl x h, (top_least _ _ _).mp le_rfl x h⟩
+
+theorem box_bound (xs : List Scenario) : joint xs ≤ box xs := by
+  apply (top_least _ _ _).mpr
+  intro x hx
+  exact Nat.add_le_add (bounded xs x hx).1 (bounded xs x hx).2
+
+/-- The excess equals the minimum sum of coordinate shortfalls. -/
+def slack (xs : List Scenario) (x : Scenario) :=
+  (top Prod.fst xs - x.1) + (top Prod.snd xs - x.2)
+
+theorem gap (xs : List Scenario) (ne : xs ≠ []) :
+    (∃ x ∈ xs, slack xs x = box xs - joint xs) ∧
+      ∀ x ∈ xs, box xs - joint xs ≤ slack xs x := by
+  constructor
+  · obtain ⟨x,hx,e⟩ := maximizer (fun x => x.1 + x.2) xs ne
+    change x.1 + x.2 = joint xs at e
+    have := bounded xs x hx
+    exact ⟨x,hx,by unfold slack box; omega⟩
+  · intro x hx
+    have ht : x.1 + x.2 ≤ joint xs :=
+      (top_least (fun y => y.1+y.2) xs _).mp le_rfl x hx
+    unfold box slack
+    omega
+
+theorem exact_iff (xs : List Scenario) (ne : xs ≠ []) :
+    box xs = joint xs ↔ ∃ x ∈ xs, x.1 = top Prod.fst xs ∧ x.2 = top Prod.snd xs := by
+  constructor
+  · intro eq
+    obtain ⟨x,hx,s⟩ := (gap xs ne).1
+    have := bounded xs x hx
+    unfold slack at s
+    exact ⟨x,hx,by omega⟩
+  · rintro ⟨x,hx,a,b⟩
+    have le := (gap xs ne).2 x hx
+    have := box_bound xs
+    simp [slack,a,b] at le
+    omega
+
+/-- True cost incurred by acting on the rectangular approximation. -/
+def paid (safe : Bool) (fee forecast actual : Nat) :=
+  if safe && decide (fee ≤ forecast) then fee else actual
+
+theorem regret (safe : Bool) (fee : Nat) (xs : List Scenario) :
+    paid safe fee (box xs) (joint xs) - paid safe fee (joint xs) (joint xs) =
+      if safe && decide (fee ≤ box xs) then fee - joint xs else 0 := by
+  have := box_bound xs
+  unfold paid
+  simp only [Bool.and_eq_true,decide_eq_true_eq]
+  cases safe with
+  | false => simp
+  | true => simp only [true_and]; split_ifs <;> omega
+
+theorem sharp (n : Nat) :
+    paid true (2*n) (box [(n,0),(0,n)]) (joint [(n,0),(0,n)]) -
+      paid true (2*n) (joint [(n,0),(0,n)]) (joint [(n,0),(0,n)]) = n := by
+  rw [regret]
+  simp [box,joint,top,two_mul]
+
+end Readout.Coupled

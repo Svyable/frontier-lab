@@ -50,3 +50,9 @@ assert robust_decision([0,6],1,4,0,1,10,0,2,3,4)==(Fraction(17,2),None,Fraction(
 try: robust_decision([6,0],1,4,0,0,0,0,1,0,1)
 except ValueError: pass
 else: raise AssertionError("reversed band")
+
+from adapter import coupled_decision
+rows=[(8,0),(0,8)]
+assert coupled_decision([6,0],1,4,16,rows)==(8,16,8,None)
+assert coupled_decision([0,6],1,4,16,rows)==(8,16,0,None)
+assert coupled_decision([6,0],1,4,16,rows+[(8,8)])==(16,16,0,0)
